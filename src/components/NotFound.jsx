@@ -25,7 +25,7 @@ const NotFound = () => {
       <p className="text-sm font-semibold uppercase tracking-[0.35em] text-bronze-400">
         404
       </p>
-      <h1 className="mt-4 font-zentry text-4xl font-bold text-white md:text-6xl">
+      <h1 className="mt-4 break-keep font-display text-4xl font-bold uppercase text-white md:text-6xl">
         {copy.heading}
       </h1>
       <p className="mt-4 max-w-md text-base text-silver-400">{copy.body}</p>

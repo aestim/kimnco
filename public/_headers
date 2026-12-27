@@ -4,13 +4,20 @@
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=15552000
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakaocdn.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: https://*.daumcdn.net https://*.kakaocdn.net https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://api.emailjs.com https://dapi.kakao.com https://*.daumcdn.net https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; media-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'
 
+# These files keep their name when they are replaced, so let browsers recheck
+# them daily instead of holding on to an old copy for a year.
 /img/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
 
 /videos/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
 
 /fonts/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
+
+# No rule for /assets/* on purpose. A missing file gets index.html with a 200
+# (SPA fallback) and these rules apply to that response too, so a long max-age
+# could pin HTML under a script URL. The default revalidates with an ETag.

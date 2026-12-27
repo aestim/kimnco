@@ -63,10 +63,14 @@ body {
 
 
 @layer base {
+  /* Heading font, Latin only: Korean falls back to Pretendard (tailwind.config.js).
+     SIL Open Font License, see public/fonts/Saira-OFL.txt. */
   @font-face {
-    font-family: "zentry";
-    src: url("/fonts/zentry-regular.woff2") format("woff2");
+    font-family: "Saira Extra Condensed";
+    src: url("/fonts/SairaExtraCondensed-Black.woff2") format("woff2");
+    font-weight: 900;
     font-display: swap;
+    size-adjust: 110%; /* its capitals are small for the font size */
   }
 }
 
@@ -135,10 +139,6 @@ body {
   .special-font b {
     font-family: "Pretendard", sans-serif;
   }
-  .hero-heading {
-    font-family: "zentry", sans-serif;
-    @apply uppercase text-5xl sm:right-10 sm:text-7xl md:text-9xl lg:text-[12rem];
-  }
 
   .about-subtext {
     @apply max-w-xl px-4 md:px-0 text-lg md:text-xl mx-auto leading-relaxed;
@@ -155,25 +155,12 @@ body {
     @apply flex flex-col gap-1 text-7xl uppercase leading-[.8] text-white sm:px-32 md:text-[6rem];
   }
 
-  .animated-word {
-    font-family: "zentry", sans-serif;
-    @apply special-font opacity-0;
-    transform: translate3d(10px, 51px, -60px) rotateY(60deg) rotateX(-40deg);
-    transform-origin: 50% 50% -150px !important;
-    will-change: opacity, transform;
-  }
-
   .bento-tilt_1 {
     @apply relative border-hsla col-span-2 overflow-hidden rounded-md transition-transform duration-300 ease-out;
   }
 
   .bento-tilt_2 {
     @apply relative col-span-1 row-span-1 overflow-hidden rounded-md transition-transform duration-300 ease-out;
-  }
-
-  .bento-title {
-    font-family: "zentry", sans-serif;
-    @apply uppercase md:text-6xl text-4xl font-black;
   }
 
   .story-img-container {

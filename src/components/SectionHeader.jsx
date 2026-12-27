@@ -8,7 +8,7 @@ const SectionHeader = ({ eyebrow, title, description, align = "center" }) => {
           {eyebrow}
         </p>
       )}
-      <h2 className="mb-5 font-zentry text-3xl font-bold leading-tight text-silver-100 md:text-5xl">
+      <h2 className="mb-5 break-keep font-display text-3xl font-bold uppercase leading-tight text-silver-100 md:text-5xl">
         {title}
       </h2>
       {description && (

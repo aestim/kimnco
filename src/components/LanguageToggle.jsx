@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-const LanguageToggle = ({ className }) => {
+const LanguageToggle = ({ className, onSelect }) => {
   const { i18n } = useTranslation();
   const navigate = useNavigate();
   const { pathname, search, hash } = useLocation();
@@ -14,6 +14,7 @@ const LanguageToggle = ({ className }) => {
     i18n.changeLanguage(lang);
     // Stay on the same page: swap only the leading /:lang segment.
     navigate(pathname.replace(/^\/[^/]+/, `/${lang}`) + search + hash);
+    onSelect?.();
   };
 
   // Base styling for the text links

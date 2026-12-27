@@ -160,7 +160,7 @@ const ProjectCard = ({ property, isSelected, onClick }) => {
 /* ───────────────────────── Portfolio Page ───────────────────────── */
 const Portfolio = () => {
   const { t } = useTranslation();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const mapContainerRef = useRef(null);
 
   // Load the Kakao Maps SDK on demand (only this page needs it).
@@ -169,10 +169,9 @@ const Portfolio = () => {
     libraries: ["services"],
   });
 
-  const initialType = searchParams.get("type");
-  const [filters, setFilters] = useState(() =>
-    ALL_TYPES.includes(initialType) ? [initialType] : [...ALL_TYPES]
-  );
+  // The filter lives in the URL (?type=living), so links to this page set or clear it.
+  const typeParam = searchParams.get("type");
+  const activeType = ALL_TYPES.includes(typeParam) ? typeParam : "all";
   const [selectedProperty, setSelectedProperty] = useState(null);
   const [map, setMap] = useState(null);
   const [overviewBounds, setOverviewBounds] = useState(null);
@@ -184,14 +183,15 @@ const Portfolio = () => {
   const commercialCount  = properties.filter((p) => (p.filterTag || p.type) === "commercial").length;
   const officetelCount   = properties.filter((p) => (p.filterTag || p.type) === "officetel").length;
 
-  const toggleFilter = (type) => {
+  const selectFilter = (type) => {
     setSelectedProperty(null);
-    if (type === "all") {
-      setFilters(filters.length === ALL_TYPES.length ? [] : [...ALL_TYPES]);
-      return;
-    }
-    setFilters((prev) =>
-      prev.includes(type) ? prev.filter((f) => f !== type) : [...prev, type]
+    setSearchParams(
+      (prev) => {
+        if (type === "all") prev.delete("type");
+        else prev.set("type", type);
+        return prev;
+      },
+      { replace: true }
     );
   };
 
@@ -222,8 +222,11 @@ const Portfolio = () => {
   };
 
   const filteredMarkers = useMemo(
-    () => properties.filter((p) => filters.includes(p.filterTag || p.type)),
-    [filters]
+    () =>
+      activeType === "all"
+        ? properties
+        : properties.filter((p) => (p.filterTag || p.type) === activeType),
+    [activeType]
   );
 
   useEffect(() => {
@@ -283,13 +286,12 @@ const Portfolio = () => {
         {/* ── Filter buttons ── */}
         <div className="mb-8 flex flex-wrap items-center justify-center gap-3">
           {filterButtons.map((btn) => {
-            const isActive =
-              (btn.id === "all" && filters.length === ALL_TYPES.length) ||
-              filters.includes(btn.id);
+            const isActive = btn.id === activeType;
             return (
               <button
                 key={btn.id}
-                onClick={() => toggleFilter(btn.id)}
+                onClick={() => selectFilter(btn.id)}
+                aria-pressed={isActive}
                 className={clsx(
                   "rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 hover:scale-105",
                   isActive

@@ -23,6 +23,21 @@ const PolicySection = ({ title, children }) => (
   </section>
 );
 
+// A named block of label/value rows, e.g. one overseas recipient
+const DetailBlock = ({ name, rows }) => (
+  <div className="rounded-md bg-gray-900/50 p-4">
+    <h3 className="mb-3 font-semibold text-gray-200">{name}</h3>
+    <dl className="space-y-2 text-sm">
+      {rows.map(([label, value]) => (
+        <div key={label} className="sm:flex sm:gap-4">
+          <dt className="shrink-0 text-gray-400 sm:w-28">{label}</dt>
+          <dd className="min-w-0 break-keep text-gray-300">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+);
+
 // Content for the Privacy Policy tab — rendered generically from locale data
 const PrivacyContent = () => {
   const { t } = useTranslation();
@@ -61,6 +76,10 @@ const PrivacyContent = () => {
             </ul>
           )}
           {(section.body2 || []).map((p, i) => <p key={`b2${i}`}>{p}</p>)}
+          {(section.body2_html || []).map((html, i) => (
+            <p key={`h${i}`} dangerouslySetInnerHTML={{ __html: html }} />
+          ))}
+          {(section.recipients || []).map((r) => <DetailBlock key={r.name} {...r} />)}
         </PolicySection>
       ))}
 
@@ -86,7 +105,9 @@ const PrivacyContent = () => {
       {/* Policy changes */}
       <PolicySection title={change.title}>
         <p>{change.p1}</p>
-        <p className="text-sm text-gray-500">{change.effective}</p>
+        <p className="text-sm text-gray-400">{change.effective}</p>
+        <h3 className="pt-2 font-semibold text-gray-200">{change.changes_title}</h3>
+        {change.changes.map((c) => <DetailBlock key={c.name} {...c} />)}
       </PolicySection>
     </div>
   );

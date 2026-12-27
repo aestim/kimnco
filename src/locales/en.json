@@ -1,4 +1,10 @@
 {
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "menu": "Menu",
+    "language": "Language",
+    "close": "Close"
+  },
   "hero": {
     "eyebrow": "Since 1992",
     "tagline": "Developing Spaces<br />Defining Futures",
@@ -142,7 +148,6 @@
     "living": "Living",
     "commercial": "Commercial",
     "officetel": "Officetel",
-    "resorts": "Resorts",
     "statusInProgress": "In Progress",
     "statusCompleted": "Completed",
     "scale": "Scale",
@@ -326,7 +331,7 @@
     "telNo": "+82-31-714-5567",
     "fax": "FAX",
     "faxNo": "+82-31-713-1121",
-    "addressDetail": "Kim&Co Cityheim 2, #401, 46 Daehak-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Republic of Korea",
+    "addressDetail": "Kim & Co Cityheim 2, #401, 46 Daehak-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Republic of Korea",
     "businessNumber": "Business registration number"
   },
   "contact": {
@@ -638,7 +643,7 @@
     },
     "portfolio": {
       "title": "Portfolio | Kim&Co Development Projects",
-      "description": "Browse Kim&Co's residential, commercial, officetel and resort development projects on an interactive map."
+      "description": "Browse Kim&Co's residential, commercial and officetel development projects on an interactive map."
     },
     "contact": {
       "title": "Contact | Kim&Co",

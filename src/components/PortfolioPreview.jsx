@@ -1,27 +1,19 @@
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
-import { properties } from "../data/properties";
+import { localize, properties } from "../data/properties";
 import { featuredProjects } from "../data/featuredProjects";
 import SectionHeader from "./SectionHeader";
 import ScrollReveal from "./ScrollReveal";
-
-const typeLabels = {
-  living: "portfolio.living",
-  commercial: "portfolio.commercial",
-  resorts: "portfolio.resorts",
-};
 
 const PortfolioPreview = () => {
   const { t } = useTranslation();
   const { lang } = useParams();
   const currentLang = lang || "ko";
 
-  const featured = featuredProjects
-    .map((fp) => {
-      const property = properties.find((p) => p.id === fp.id);
-      return property ? { ...fp, ...property } : null;
-    })
-    .filter(Boolean);
+  const featured = featuredProjects.map((fp) => ({
+    ...fp,
+    ...localize(properties.find((p) => p.id === fp.id), currentLang),
+  }));
 
   return (
     <section id="projects" className="section-padding bg-black">
@@ -47,7 +39,7 @@ const PortfolioPreview = () => {
                       loading="lazy"
                     />
                     <span className="absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-bronze-300 backdrop-blur-sm">
-                      {t(typeLabels[project.type])}
+                      {t(`portfolio.${project.type}`)}
                     </span>
                   </div>
 
@@ -77,7 +69,7 @@ const PortfolioPreview = () => {
                           {t("portfolioPreview.completionYear")}
                         </p>
                         <p className="mt-1 text-lg font-bold text-white md:text-xl">
-                          {project.completionYear}
+                          {project.completionYear || t("portfolioPreview.statusInProgress")}
                         </p>
                       </div>
                       <div>

@@ -1,4 +1,10 @@
 {
+  "a11y": {
+    "skipToContent": "본문 바로가기",
+    "menu": "메뉴",
+    "language": "언어 선택",
+    "close": "닫기"
+  },
   "hero": {
     "eyebrow": "Since 1992",
     "tagline": "공간의 혁신<br />미래의 창조",
@@ -75,10 +81,10 @@
     "title": "주요 프로젝트",
     "description": "사업비·규모·수익 지표 중심으로 대표 프로젝트 실적을 소개합니다.",
     "cta": "전체 포트폴리오 보기",
-    "completionYear": "완료년도",
+    "completionYear": "완료 연도",
     "scale": "규모",
     "statusCompleted": "완료",
-    "statusInProgress": "진행중",
+    "statusInProgress": "진행 중",
     "metrics": {
       "saleRate": "분양률",
       "occupancyRate": "임대율",
@@ -283,11 +289,10 @@
   },
   "portfolio": {
     "title": "포트폴리오",
-    "all": "All",
+    "all": "전체",
     "living": "주택",
     "commercial": "상업시설",
     "officetel": "오피스텔",
-    "resorts": "리조트",
     "statusInProgress": "진행 중",
     "statusCompleted": "완료",
     "scale": "규모",
@@ -638,7 +643,7 @@
     },
     "portfolio": {
       "title": "포트폴리오 | Kim&Co 부동산 개발 실적",
-      "description": "Kim&Co가 시행한 주거, 상업, 오피스텔, 리조트 개발 프로젝트 포트폴리오를 지도와 함께 살펴보세요."
+      "description": "Kim&Co가 시행한 주거, 상업, 오피스텔 개발 프로젝트 포트폴리오를 지도와 함께 살펴보세요."
     },
     "contact": {
       "title": "문의하기 | Kim&Co",

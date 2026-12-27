@@ -7,7 +7,13 @@ import tailwind from "eslint-plugin-tailwindcss";
 
 export default [
   ...tailwind.configs["flat/recommended"],
-  { ignores: ["dist"] },
+  { ignores: ["dist", "dist-ssr"] },
+  {
+    // Build script and tests: run by Node, not by the browser.
+    files: ["**/*.mjs"],
+    languageOptions: { globals: globals.node },
+    rules: js.configs.recommended.rules,
+  },
   {
     files: ["**/*.{js,jsx}"],
     languageOptions: {
@@ -19,7 +25,7 @@ export default [
         sourceType: "module",
       },
     },
-    settings: { react: { version: "18.3" } },
+    settings: { react: { version: "detect" } },
     plugins: {
       react,
       "react-hooks": reactHooks,

@@ -1,9 +1,12 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import { useHydrated } from "../useHydrated";
 
 const Footer = ({ lang }) => {
   const { t } = useTranslation();
   const footerItems = t("footer.links", { returnObjects: true });
+  // The HTML may have been built last year, so the year waits for the browser.
+  const year = useHydrated() ? new Date().getFullYear() : "";
 
   const getPathForItem = (item) => {
     switch (item.id) {
@@ -23,7 +26,7 @@ const Footer = ({ lang }) => {
       <div className="section-container py-12 md:py-16">
         <div className="grid gap-10 md:grid-cols-2 md:items-start md:gap-12">
           <div>
-            <img src="/img/logo.png" alt="Kim & Co" className="mb-6 w-12" />
+            <img src="/img/logo-small.webp" alt="Kim & Co" width="144" height="105" loading="lazy" className="mb-6 w-12" />
             <p className="mb-2 text-lg font-bold text-white">
               {t("footer.companyNameShort")}
             </p>
@@ -38,7 +41,9 @@ const Footer = ({ lang }) => {
               </p>
               <p>
                 <span className="text-silver-300">{t("footer.tel")}</span>{" "}
-                {t("footer.telNo")}
+                <a href={`tel:${t("footer.telNo").replace(/[^+\d]/g, "")}`} className="transition-colors hover:text-bronze-400">
+                  {t("footer.telNo")}
+                </a>
               </p>
               <p>
                 <span className="text-silver-300">{t("footer.fax")}</span>{" "}
@@ -68,7 +73,7 @@ const Footer = ({ lang }) => {
         </div>
 
         <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-silver-500">
-          <p>&copy; Kim &amp; Co {new Date().getFullYear()} All rights reserved</p>
+          <p>&copy; Kim &amp; Co {year} All rights reserved</p>
         </div>
       </div>
     </footer>

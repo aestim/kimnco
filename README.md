@@ -14,8 +14,9 @@ This application is actively used in a real business environment and deployed fo
 - Bilingual (Korean / English) routes under `/ko` and `/en` with react-i18next
 - Portfolio page with an interactive Kakao Map (SDK loaded only on that page)
 - Contact form via EmailJS with a honeypot field for spam bots
-- Per-route static HTML shells (title, description, Open Graph, hreflang, JSON-LD) and `sitemap.xml`
-  generated at build time, so link-preview scrapers that don't run JS (KakaoTalk, Naver) see correct meta tags
+- Every page is written as finished HTML at build time, with its text, title, description, Open Graph, hreflang
+  and JSON-LD. Search engines and link previews that don't run JavaScript (KakaoTalk, Naver) see the whole page
+- `sitemap.xml` and real 404 pages in both languages
 - Security headers and Content-Security-Policy via `public/_headers`
 
 ---
@@ -28,6 +29,8 @@ This application is actively used in a real business environment and deployed fo
     cd kimnco
 
 ### 2. Install dependencies
+
+Use the Node version in `.nvmrc`.
 
     npm install
 
@@ -58,9 +61,14 @@ The app will be available at:
 | Script            | Description                                                              |
 | ----------------- | ------------------------------------------------------------------------ |
 | `npm run dev`     | Start the Vite dev server                                                |
-| `npm run build`   | Build to `dist/`, then run `scripts/generate-static-meta.mjs`            |
+| `npm run build`   | Build to `dist/`, then write every page as HTML (`scripts/prerender.mjs`) |
+| `npm test`        | Check texts, project data and the pages in `dist/` (run the build first) |
 | `npm run lint`    | Run ESLint                                                               |
 | `npm run preview` | Preview the production build locally                                     |
+
+`npx wrangler dev` serves `dist/` the way Cloudflare does, with the redirects, headers and 404 pages.
+
+GitHub Actions runs lint, build and tests on every pull request and on `main`.
 
 ---
 
@@ -69,16 +77,27 @@ The app will be available at:
     kimnco/
     ├─ public/                  # Static assets, _headers, _redirects, robots.txt
     ├─ scripts/
-    │  └─ generate-static-meta.mjs   # Post-build per-route HTML shells + sitemap
+    │  └─ prerender.mjs         # Post-build: every page as HTML, 404 pages, sitemap
     ├─ src/
     │  ├─ components/           # Pages (HomePage, Portfolio, Contact, Legal) and sections
     │  ├─ data/                 # Portfolio properties and featured projects
     │  ├─ locales/              # ko.json / en.json (UI copy and SEO meta)
     │  ├─ App.jsx               # Routes and the /:lang layout
+    │  ├─ site.js               # Site address, languages and pages (shared with the build script and tests)
+    │  ├─ entry-server.jsx      # Renders one page to HTML, for the build script
     │  ├─ i18n.js
-    │  └─ main.jsx
-    ├─ index.html               # Contains the <!-- SEO:START/END --> block the build script fills
+    │  └─ main.jsx              # Starts the app in the browser
+    ├─ tests/
+    ├─ index.html               # Template: the build script fills <!--page-head--> and #root
     └─ wrangler.jsonc           # Cloudflare Workers static assets config
+
+---
+
+## 🧩 How a page loads
+
+The browser gets the finished HTML, and React then takes over the same markup (`hydrateRoot` in `src/main.jsx`).
+The first render in the browser therefore has to match the HTML exactly. Anything the build can't know, such as the
+query string, the hash or today's date, has to wait for `useHydrated()` (`src/useHydrated.js`).
 
 ---
 
@@ -98,10 +117,13 @@ Deployed on **Cloudflare Workers (static assets)** through the Cloudflare dashbo
 Pushing to `main` builds with `npm run build` and serves `dist/` using the settings in `wrangler.jsonc`:
 
 - `html_handling: drop-trailing-slash` serves pages at `/ko/portfolio` (matching canonical URLs and the sitemap)
-- `not_found_handling: single-page-application` falls back to `index.html` for client-side routes
+- `not_found_handling: 404-page` answers unknown addresses with the nearest `404.html` and a 404 status
 
 ---
 
 ## 📄 License
 
-MIT License
+No open-source license. All rights reserved.
+
+The source is public to read, but the code, photos and logos may not be reused without permission.
+Partner logos belong to their owners.

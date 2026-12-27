@@ -15,7 +15,7 @@ const HomePage = () => {
     // Not querySelector: a hash like #123 is an invalid selector and throws.
     const el = document.getElementById(hash.slice(1));
     if (el) {
-      setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 150);
+      setTimeout(() => el.scrollIntoView(), 150);
     }
   }, []);
 

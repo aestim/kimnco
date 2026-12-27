@@ -1,68 +1,31 @@
-/* Pretendard is loaded via <link> in index.html (dynamic subset, non-blocking)
-   instead of a render-blocking @import here. */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-  /* clip (not hidden) kills horizontal scrolling without creating a new scroll container */
-  overflow-x: clip;
-}
-
-body {
-  /* 100dvw includes the vertical scrollbar width and caused a ~15px horizontal overflow */
-  width: 100%;
-  overflow-x: clip;
-  background-color: #0a0a0a; /* midnight-900 */
-  color: #f5f5f5; /* silver-100 */
-  font-family: 'Pretendard', sans-serif;
-}
-
-/* marquee */
-@keyframes marquee {
-  0% {
-    transform: translateX(0%); /* Use transform for smooth animation */
-  }
-  100% {
-    transform: translateX(-50%); /* Moves exactly half the content width for seamless loop */
-  }
-}
-.marquee {
-  /* width: 0dvw; */
-  overflow: hidden;
-  position: relative;
-  white-space: nowrap; 
-}
-.marquee-box {
-  display: inline-flex; /* Changed from 'flex' to 'inline-flex' for better wrapping within `white-space: nowrap` */
-  align-items: center;
-  /* width: 200%; */ /* Remove this, the width will be determined by its content (logos) */
-  height: 100%;
-  /* position: absolute; */ /* Remove this, it interferes with normal flow and makes it hard to size */
-  animation: marquee 60s linear infinite; /* Keep animation */
-  gap: 50px; /* Use gap for spacing instead of floats or margins on items */
-  /* Add padding if you want space before the first and after the last logo */
-  padding: 0 20px; /* Example padding */
-
-  /* Ensure enough content for infinite scroll */
-  /* This often means duplicating the content inside the marquee-box in React */
-}
-
-.marquee-item {
-  /* Remove float: left; as we are using flexbox */
-  flex-shrink: 0; /* Prevents items from shrinking */
-}
-/* Pause animation on hover if desired */
-.marquee:hover .marquee-box {
-  animation-play-state: paused;
-}
-
-/* marquee end */
-
-
 @layer base {
+  html {
+    /* clip (not hidden) kills horizontal scrolling without creating a new scroll container */
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-midnight-900 text-silver-100;
+    /* 100dvw includes the vertical scrollbar width and caused a ~15px horizontal overflow */
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  /* Shows where the keyboard is. Mouse clicks don't trigger it. */
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-bronze-400;
+  }
+
   /* Heading font, Latin only: Korean falls back to Pretendard (tailwind.config.js).
      SIL Open Font License, see public/fonts/Anton-OFL.txt. */
   @font-face {
@@ -89,249 +52,32 @@ body {
   .card-surface {
     @apply rounded-2xl border border-white/10 bg-white/[0.03] shadow-xl transition-colors duration-300 hover:border-bronze-500/25;
   }
-
-  .border-hsla {
-    @apply border border-white/20;
-  }
-
-  .nav-hover-btn {
-    @apply relative ms-10 font-semibold text-sm uppercase cursor-pointer tracking-wider;
-    color: #d4d4d4; /* silver-300 */
-    transition: color 0.2s ease-in-out;
-  }
-
-  .nav-hover-btn:hover {
-    color: white;
-  }
-
-  .nav-hover-btn::after {
-    content: '';
-    position: absolute;
-    bottom: -0.125rem;
-    left: 0;
-    height: 2px;
-    width: 100%;
-    transform-origin: bottom right;
-    transform: scaleX(0);
-    background-color: #d4af37; /* bronze-500 */
-    transition: transform 0.3s cubic-bezier(0.65, 0.05, 0.36, 1);
-  }
-
-  .nav-hover-btn:hover::after {
-    transform-origin: bottom left;
-    transform: scaleX(1);
-  }
-
-  .floating-nav {
-    @apply rounded-lg border border-white/10;
-    background-color: #101010; /* midnight-850 */
-  }
-
-  .absolute-center {
-    @apply absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%];
-  }
-
-  .flex-center {
-    @apply flex justify-center items-center;
-  }
-
-  .mask-clip-path {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  }
-
-  .special-font b {
-    font-family: "Pretendard", sans-serif;
-  }
-
-  .about-subtext {
-    @apply max-w-xl px-4 md:px-0 text-lg md:text-xl mx-auto leading-relaxed;
-    color: #e5e5e5; /* silver-200 */
-    text-wrap: balance;
-    word-break: keep-all;
-  }
-
-  .about-image {
-    @apply absolute left-1/2 top-0 z-20 h-[60vh] w-96 origin-center -translate-x-1/2 overflow-hidden rounded-3xl md:w-[30vw];
-  }
-
-  .animated-title {
-    @apply flex flex-col gap-1 text-7xl uppercase leading-[.8] text-white sm:px-32 md:text-[6rem];
-  }
-
-  .bento-tilt_1 {
-    @apply relative border-hsla col-span-2 overflow-hidden rounded-md transition-transform duration-300 ease-out;
-  }
-
-  .bento-tilt_2 {
-    @apply relative col-span-1 row-span-1 overflow-hidden rounded-md transition-transform duration-300 ease-out;
-  }
-
-  .story-img-container {
-    @apply relative md:h-dvh h-[90vh] w-full;
-    filter: url("#flt_tag");
-  }
-
-  .story-img-mask {
-    @apply absolute left-0 top-0 size-full overflow-hidden md:left-[20%] md:top-[-10%] md:size-4/5;
-    clip-path: polygon(4% 0, 83% 21%, 100% 73%, 0% 100%);
-  }
-
-  .story-img-content {
-    @apply absolute w-full md:h-dvh h-[50dvh] opacity-100 left-10 top-16 md:left-0 md:top-10 lg:left-[-300px] lg:top-[-100px];
-    transform: translate3d(0, 0, 0) rotateX(0) rotateY(0) rotateZ(0) scale(1);
-  }
-
-  .gallery-img-container {
-    @apply size-64 overflow-hidden bg-violet-300;
-  }
-
-  .gallery-img {
-    @apply size-full bg-cover;
-  }
-
-  .gallery-img-4 {
-    @apply sm:size-80 md:h-96 md:w-[25rem] rounded-lg;
-  }
-
-  .sword-man-clip-path {
-    clip-path: polygon(16% 0, 89% 15%, 75% 100%, 0 97%);
-  }
-
-  .contact-clip-path-1 {
-    clip-path: polygon(25% 0%, 74% 0, 69% 64%, 34% 73%);
-  }
-
-  .contact-clip-path-2 {
-    clip-path: polygon(29% 15%, 85% 30%, 50% 100%, 10% 64%);
-  }
 }
 
-.indicator-line {
-  @apply h-1 w-px rounded-full bg-white transition-all duration-200 ease-in-out;
-}
-
-.indicator-line.active {
-  animation: indicator-line 0.5s ease infinite;
-  animation-delay: calc(var(--animation-order) * 0.1s);
-}
-
-@keyframes indicator-line {
-  0% {
-    height: 4px;
-    transform: translateY(-0px);
-  }
-  50% {
-    height: 16px;
-    transform: translateY(-4px);
-  }
-  100% {
-    height: 4px;
-    transform: translateY(-0px);
+/* Partner logos sliding sideways. LogoShowcase.jsx repeats the list, so moving by
+   half its width loops without a visible jump. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
-
-/* From Uiverse.io by G4b413l */
-/* https://uiverse.io/G4b413l/tidy-walrus-92 */
-.three-body {
-  --uib-size: 35px;
-  --uib-speed: 0.8s;
-  --uib-color: #5d3fd3;
-  position: relative;
-  display: inline-block;
-  height: var(--uib-size);
-  width: var(--uib-size);
-  animation: spin78236 calc(var(--uib-speed) * 2.5) infinite linear;
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
 }
-
-.three-body__dot {
-  position: absolute;
+.marquee-box {
+  display: inline-flex;
+  align-items: center;
   height: 100%;
-  width: 30%;
+  gap: 50px;
+  padding: 0 20px;
+  animation: marquee 60s linear infinite;
 }
-
-.three-body__dot:after {
-  content: "";
-  position: absolute;
-  height: 0%;
-  width: 100%;
-  padding-bottom: 100%;
-  background-color: var(--uib-color);
-  border-radius: 50%;
+.marquee:hover .marquee-box {
+  animation-play-state: paused;
 }
-
-.three-body__dot:nth-child(1) {
-  bottom: 5%;
-  left: 0;
-  transform: rotate(60deg);
-  transform-origin: 50% 85%;
-}
-
-.three-body__dot:nth-child(1)::after {
-  bottom: 0;
-  left: 0;
-  animation: wobble1 var(--uib-speed) infinite ease-in-out;
-  animation-delay: calc(var(--uib-speed) * -0.3);
-}
-
-.three-body__dot:nth-child(2) {
-  bottom: 5%;
-  right: 0;
-  transform: rotate(-60deg);
-  transform-origin: 50% 85%;
-}
-
-.three-body__dot:nth-child(2)::after {
-  bottom: 0;
-  left: 0;
-  animation: wobble1 var(--uib-speed) infinite calc(var(--uib-speed) * -0.15)
-    ease-in-out;
-}
-
-.three-body__dot:nth-child(3) {
-  bottom: -5%;
-  left: 0;
-  transform: translateX(116.666%);
-}
-
-.three-body__dot:nth-child(3)::after {
-  top: 0;
-  left: 0;
-  animation: wobble2 var(--uib-speed) infinite ease-in-out;
-}
-
-@keyframes spin78236 {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
+@media (prefers-reduced-motion: reduce) {
+  .marquee-box {
+    animation: none;
   }
 }
-
-@keyframes wobble1 {
-  0%,
-  100% {
-    transform: translateY(0%) scale(1);
-    opacity: 1;
-  }
-
-  50% {
-    transform: translateY(-66%) scale(0.65);
-    opacity: 0.8;
-  }
-}
-
-@keyframes wobble2 {
-  0%,
-  100% {
-    transform: translateY(0%) scale(1);
-    opacity: 1;
-  }
-
-  50% {
-    transform: translateY(66%) scale(0.65);
-    opacity: 0.8;
-  }
-}
-

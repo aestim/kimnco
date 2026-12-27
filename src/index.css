@@ -64,13 +64,16 @@ body {
 
 @layer base {
   /* Heading font, Latin only: Korean falls back to Pretendard (tailwind.config.js).
-     SIL Open Font License, see public/fonts/Saira-OFL.txt. */
+     SIL Open Font License, see public/fonts/Anton-OFL.txt. */
   @font-face {
-    font-family: "Saira Extra Condensed";
-    src: url("/fonts/SairaExtraCondensed-Black.woff2") format("woff2");
-    font-weight: 900;
+    font-family: "Anton";
+    src: url("/fonts/Anton-Regular-latin.woff2") format("woff2");
+    font-weight: 900; /* its only weight is already heavy, so no synthetic bold */
     font-display: swap;
-    size-adjust: 110%; /* its capitals are small for the font size */
+    size-adjust: 88%; /* its capitals are large for the font size */
+  }
+  .font-display {
+    letter-spacing: 0.015em; /* Anton sets its letters very close together */
   }
 }
 

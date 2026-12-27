@@ -19,7 +19,7 @@ const Footer = ({ lang }) => {
   };
 
   return (
-    <footer className="border-t border-white/10 bg-midnight-950 text-silver-400">
+    <footer className="border-t border-white/10 bg-midnight-950 px-4 text-silver-400 sm:px-6 lg:px-8">
       <div className="section-container py-12 md:py-16">
         <div className="grid gap-10 md:grid-cols-2 md:items-start md:gap-12">
           <div>

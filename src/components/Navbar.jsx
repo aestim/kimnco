@@ -45,11 +45,14 @@ const NavBar = ({ lang }) => {
     setLastScrollY(currentScrollY);
   }, [currentScrollY, lastScrollY, isMobileMenuOpen]);
 
+  // Lock scrolling on <html>, not <body>: index.css sets overflow-x on <html>,
+  // and the browser then ignores <body>'s overflow for the page scroll.
+  // max-lg matches the overlay's lg:hidden, so rotating a tablet with the menu
+  // open doesn't leave the wide layout locked.
   useEffect(() => {
-    document.body.style.overflow = isMobileMenuOpen ? "hidden" : "auto";
-    return () => {
-      document.body.style.overflow = "auto";
-    };
+    const root = document.documentElement;
+    root.classList.toggle("max-lg:overflow-hidden", isMobileMenuOpen);
+    return () => root.classList.remove("max-lg:overflow-hidden");
   }, [isMobileMenuOpen]);
 
   const handleLogoClick = (e) => {
@@ -167,7 +170,7 @@ const NavBar = ({ lang }) => {
               ))}
           </div>
           <div className="mt-12">
-            <LanguageToggle />
+            <LanguageToggle onSelect={() => setIsMobileMenuOpen(false)} />
           </div>
         </div>
       </div>

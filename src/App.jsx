@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, lazy, Suspense } from 'react';
-import { useTranslation } from 'react-i18next';
+import { I18nContext, useTranslation } from 'react-i18next';
 import { Routes, Route, useParams, useNavigate, useLocation, Outlet } from 'react-router-dom';
 
 import NavBar from "./components/Navbar";
@@ -93,7 +93,12 @@ function LanguageLayout() {
       {/* Outlet renders the matched child route (e.g., HomePage or PortfolioPage) */}
       <ErrorBoundary resetKey={pathname}>
         <Suspense fallback={<Loading />}>
-          <Outlet />
+          {/* A page that mounts in the same step as a language change (going back
+              several pages at once) misses i18next's change event and would keep
+              the old language. The new object on each render makes it update. */}
+          <I18nContext.Provider value={{ i18n }}>
+            <Outlet />
+          </I18nContext.Provider>
         </Suspense>
       </ErrorBoundary>
       <Footer lang={lang} />

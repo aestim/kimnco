@@ -6,7 +6,7 @@ export default {
       fontFamily: {
         manrope: ['Pretendard', 'sans-serif'],
         playfair: ['Pretendard', 'sans-serif'],
-        display: ['"Saira Extra Condensed"', 'Pretendard', 'sans-serif'],
+        display: ['Anton', 'Pretendard', 'sans-serif'],
       },
       colors: {
         midnight: {

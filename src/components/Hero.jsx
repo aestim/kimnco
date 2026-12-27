@@ -39,7 +39,7 @@ const Hero = () => {
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-bronze-400">
             {t("hero.eyebrow")}
           </p>
-          <h1 className="font-display text-5xl font-bold uppercase leading-[0.95] text-white sm:text-7xl md:text-8xl">
+          <h1 className="font-display text-5xl font-bold uppercase leading-[0.95] text-white [word-spacing:-0.05em] sm:text-7xl md:text-8xl">
             Kim &amp; Co
           </h1>
           <p

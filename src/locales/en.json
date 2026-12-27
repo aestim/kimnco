@@ -22,9 +22,9 @@
         "sub": "Nationwide"
       },
       {
-        "value": "6,700+",
+        "value": "6,400+",
         "label": "Units Developed",
-        "sub": "Residential & Commercial"
+        "sub": "Residential & Officetel"
       }
     ]
   },
@@ -346,7 +346,9 @@
       "partnership": "[Partnership Inquiry] I am interested in business partnership and collaboration.",
       "investment": "[Investment Inquiry] I am interested in investment and joint ventures.",
       "ir": "[IR Request] I would like to request company and IR materials."
-    }
+    },
+    "privacyNotice": "We collect your name, email address and message to answer your inquiry, and keep them for one year after it is resolved. What you enter is sent to EmailJS servers in the United States for email delivery. If you prefer not to use this form, please call us.",
+    "privacyNoticeLink": "Read our privacy policy"
   },
   "privacy": {
     "title": "Privacy Policy",
@@ -363,19 +365,21 @@
           "If you voluntarily include additional personal information (such as a phone number) in your message, it will be collected as part of your inquiry."
         ],
         "body2": [
-          "The Company does not operate user accounts and does not use cookies or other automatic data collection tools. Your language preference is stored only in your browser and is not transmitted to the Company."
+          "The Company does not operate user accounts. Section 9 describes the information collected automatically through cookies and similar tools while you use this website. Your language preference is stored only in your browser and is not transmitted to the Company."
         ]
       },
       {
         "title": "2. Purpose of Collection and Use",
         "body": [
-          "Collected information is used solely to receive and respond to inquiries, including those regarding partnerships, investment, and sales."
+          "Information collected through the contact form is used solely to receive and respond to inquiries, including those regarding partnerships, investment, and sales.",
+          "Usage data collected automatically is used to analyze visits to this website."
         ]
       },
       {
         "title": "3. Retention Period",
         "body": [
-          "Inquiry data is retained for one year after the inquiry is resolved and then deleted without delay, unless a longer retention period is required by applicable law."
+          "Information collected through the contact form is retained for one year after the inquiry is resolved and then deleted without delay, unless a longer retention period is required by applicable law.",
+          "Usage data collected automatically is retained for up to 14 months and then deleted automatically."
         ]
       },
       {
@@ -391,11 +395,133 @@
       {
         "title": "5. Outsourcing and Overseas Transfer",
         "body": [
-          "The Company outsources the following processing tasks, in the course of which personal information may be transferred overseas:"
+          "The Company outsources the following tasks to handle inquiries and operate this website. For EmailJS, Google and Cloudflare, personal information is transferred overseas. The legal basis for the transfer is Article 28-8(1)3 of the Personal Information Protection Act of Korea (outsourced processing or storage needed to conclude and perform a contract)."
         ],
-        "list": [
-          "Inquiry email delivery: EmailJS Inc. (USA) — information entered in the contact form is transmitted upon submission",
-          "Website hosting: Cloudflare, Inc. (USA)"
+        "recipients": [
+          {
+            "name": "EmailJS Pte. Ltd. (Singapore)",
+            "rows": [
+              [
+                "Contact",
+                "support@emailjs.com"
+              ],
+              [
+                "Task",
+                "Inquiry email delivery"
+              ],
+              [
+                "Information",
+                "Name, email address, message, IP address"
+              ],
+              [
+                "Country",
+                "United States (server location)"
+              ],
+              [
+                "When and how",
+                "Sent over the network when you submit the contact form"
+              ],
+              [
+                "Retention",
+                "Up to 30 days"
+              ],
+              [
+                "How to refuse",
+                "Nothing is transferred unless you submit the form. You can also contact us by phone."
+              ]
+            ]
+          },
+          {
+            "name": "Microsoft Corporation (USA)",
+            "rows": [
+              [
+                "Contact",
+                "mskoreaprivacy@microsoft.com (Microsoft Korea, domestic representative)"
+              ],
+              [
+                "Task",
+                "Company email service (Microsoft 365)"
+              ],
+              [
+                "Information",
+                "Name, email address, message"
+              ],
+              [
+                "Storage location",
+                "Republic of Korea"
+              ],
+              [
+                "Retention",
+                "One year after the inquiry is resolved"
+              ]
+            ]
+          },
+          {
+            "name": "Google LLC (USA)",
+            "rows": [
+              [
+                "Contact",
+                "googlekrsupport@google.com"
+              ],
+              [
+                "Task",
+                "Website visit statistics (Google Analytics)"
+              ],
+              [
+                "Information",
+                "Cookie identifier, IP address, pages visited and time of visit, referral source, browser and device information"
+              ],
+              [
+                "Country",
+                "United States and other countries with Google data centers"
+              ],
+              [
+                "When and how",
+                "Sent over the network while you use this website"
+              ],
+              [
+                "Retention",
+                "Up to 14 months"
+              ],
+              [
+                "How to refuse",
+                "Follow the steps in Section 9. Refusing does not limit your use of this website."
+              ]
+            ]
+          },
+          {
+            "name": "Cloudflare, Inc. (USA)",
+            "rows": [
+              [
+                "Contact",
+                "dpo@cloudflare.com"
+              ],
+              [
+                "Task",
+                "Website hosting and security"
+              ],
+              [
+                "Information",
+                "IP address, time of access, requested page, browser and device information"
+              ],
+              [
+                "Country",
+                "United States, European Economic Area (EEA) and others"
+              ],
+              [
+                "When and how",
+                "Sent over the network when you access this website"
+              ],
+              [
+                "Retention",
+                "As long as needed for hosting and security (see Cloudflare's privacy policy)"
+              ],
+              [
+                "How to refuse",
+                "This transfer is needed to provide the website, so the website cannot be used without it. You can contact us by phone instead."
+              ]
+            ]
+          }
         ]
       },
       {
@@ -415,10 +541,23 @@
         "body": [
           "The Company limits access to personal information to the minimum necessary personnel and applies safeguards such as encryption in transit (HTTPS)."
         ]
+      },
+      {
+        "title": "9. Cookies and Other Automatic Collection Tools",
+        "body": [
+          "The Company uses Google Analytics to analyze visits to this website. When you access the website, cookies are stored in your browser and usage data is collected automatically."
+        ],
+        "list": [
+          "Cookies stored: _ga and cookies beginning with _ga_ (kept for up to 2 years)",
+          "Information collected: cookie identifier, IP address, pages visited and time of visit, referral source, browser and device information"
+        ],
+        "body2_html": [
+          "If you do not want cookies to be stored, you can block or delete them in your browser settings. On a computer, you can also refuse the collection of usage data by installing the <a href='https://tools.google.com/dlpage/gaoptout?hl=en' target='_blank' rel='noopener noreferrer' class='text-blue-400 hover:underline'>Google Analytics opt-out browser add-on</a>. Refusing does not limit your use of this website."
+        ]
       }
     ],
     "officer": {
-      "title": "9. Privacy Officer",
+      "title": "10. Privacy Officer",
       "p1": "The Company has designated the following privacy officer and staff to oversee personal information processing and handle related inquiries and complaints.",
       "rows": [
         "Chief Privacy Officer: Kyuchul Kim (CEO)",
@@ -428,7 +567,7 @@
       "email_html": "Email: <a href='mailto:master@kimnco.co.kr' class='text-blue-400 hover:underline'>master@kimnco.co.kr</a>"
     },
     "remedies": {
-      "title": "10. Remedies for Infringement",
+      "title": "11. Remedies for Infringement",
       "p1": "If you need to report or consult on a personal information infringement, you may contact the following Korean authorities.",
       "orgs_html": [
         "Personal Information Dispute Mediation Committee (<a href='https://www.kopico.go.kr' target='_blank' rel='noopener noreferrer' class='text-blue-400 hover:underline'>www.kopico.go.kr</a> / +82-1833-6972)",
@@ -438,9 +577,51 @@
       ]
     },
     "change": {
-      "title": "11. Changes to This Policy",
+      "title": "12. Changes to This Policy",
       "p1": "Any changes to this privacy policy will be announced on this website at least seven days before they take effect.",
-      "effective": "Effective date: 12 June 2026"
+      "effective": "Effective date: 11 January 2027 (previous policy effective 12 June 2026)",
+      "changes_title": "Main changes",
+      "changes": [
+        {
+          "name": "Cookies and other automatic collection tools (Sections 1 and 9)",
+          "rows": [
+            [
+              "Before",
+              "Stated that none are used"
+            ],
+            [
+              "After",
+              "Describes the purpose of Google Analytics cookies, the information collected and how to refuse"
+            ]
+          ]
+        },
+        {
+          "name": "Purpose and retention (Sections 2 and 3)",
+          "rows": [
+            [
+              "Before",
+              "Covered only information from the contact form"
+            ],
+            [
+              "After",
+              "Adds usage data collected automatically"
+            ]
+          ]
+        },
+        {
+          "name": "Outsourcing and overseas transfer (Section 5)",
+          "rows": [
+            [
+              "Before",
+              "Listed only the tasks of EmailJS Inc. (USA) and Cloudflare, Inc. (USA)"
+            ],
+            [
+              "After",
+              "Adds Microsoft and Google, and gives each company's contact, information handled and retention period, and how to refuse overseas transfers. Corrects the EmailJS company name to EmailJS Pte. Ltd. (Singapore)"
+            ]
+          ]
+        }
+      ]
     }
   },
   "noemail": {

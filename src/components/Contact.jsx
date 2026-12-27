@@ -3,11 +3,12 @@ import emailjs from "@emailjs/browser";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 // import TitleHeader from "../components/TitleHeader";
 
 const Contact = () => {
   const { t } = useTranslation();
+  const { lang } = useParams();
   const [searchParams] = useSearchParams();
   const formRef = useRef(null);
   const [loading, setLoading] = useState(false);
@@ -143,6 +144,18 @@ const Contact = () => {
                   className="w-full resize-y rounded-lg border border-slate-700 bg-slate-900/50 px-5 py-4 text-silver-100 placeholder-slate-500 transition-all duration-300 focus:border-bronze-500 focus:outline-none focus:ring-2 focus:ring-bronze-500/50"
                 />
               </div>
+
+              {/* Opens in a new tab so the visitor doesn't lose what they typed */}
+              <p className="break-keep text-xs leading-relaxed text-silver-400">
+                {t("contact.privacyNotice")}{" "}
+                <Link
+                  to={`/${lang}/legal#privacy`}
+                  target="_blank"
+                  className="text-silver-200 underline underline-offset-2 hover:text-white"
+                >
+                  {t("contact.privacyNoticeLink")}
+                </Link>
+              </p>
 
               <button
                 type="submit"

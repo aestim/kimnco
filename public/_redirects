@@ -1,4 +1,7 @@
 # Cloudflare Pages redirects
-# Root -> Korean home (permanent). Unknown routes fall back to the SPA
-# automatically (no 404.html present), so no catch-all rewrite is needed.
+# Root -> Korean home (permanent).
 / /ko 308
+# Pages typed without a language.
+/portfolio /ko/portfolio 308
+/contact /ko/contact 308
+/legal /ko/legal 308

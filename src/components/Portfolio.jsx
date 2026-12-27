@@ -6,9 +6,16 @@ import clsx from "clsx";
 import { MdClose } from "react-icons/md";
 import { FiExternalLink } from "react-icons/fi";
 
-import { properties, markerSources } from "../data/properties";
+import { localize, markerSources, properties } from "../data/properties";
+import { useHydrated } from "../useHydrated";
 
-const ALL_TYPES = ["living", "commercial", "officetel"];
+const CATEGORY_COLORS = {
+  living: "bg-red-600 text-white",
+  commercial: "bg-amber-500 text-midnight-950",
+  officetel: "bg-blue-600 text-white",
+};
+const CATEGORIES = Object.keys(CATEGORY_COLORS);
+const categoryOf = (property) => property.filterTag || property.type;
 
 /* ───────────────────────── InfoWindow ───────────────────────── */
 const InfoWindow = ({ property, onClose }) => {
@@ -25,32 +32,33 @@ const InfoWindow = ({ property, onClose }) => {
     <div className="absolute bottom-4 left-4 z-20 w-[calc(100%-2rem)] max-w-xs animate-fade-in lg:bottom-auto lg:top-4 lg:w-72">
       <div className="relative rounded-2xl border border-white/10 bg-[#1c1c1e] p-5 text-white shadow-2xl">
         <button
+          type="button"
           onClick={onClose}
           className="absolute right-3 top-3 text-gray-400 transition-colors hover:text-white"
-          aria-label="Close"
+          aria-label={t("a11y.close")}
         >
           <MdClose size={18} />
         </button>
 
-        <p className="mb-1.5 text-xs text-gray-500">
-          {statusLabel} · {t(`portfolio.${property.filterTag || property.type}`)}
+        <p className="mb-1.5 text-xs text-gray-400">
+          {statusLabel} · {t(`portfolio.${categoryOf(property)}`)}
         </p>
-        <h3 className="mb-1 break-keep text-base font-bold leading-snug text-white">
+        <h2 className="mb-1 break-keep text-base font-bold leading-snug text-white">
           {property.title}
-        </h3>
-        <p className="mb-4 text-xs text-gray-500">{property.location}</p>
+        </h2>
+        <p className="mb-4 text-xs text-gray-400">{property.location}</p>
 
         <div className="grid grid-cols-2 gap-y-3 border-t border-white/10 pt-3 text-sm">
           <div>
-            <p className="mb-0.5 text-xs text-gray-500">{t("portfolio.scale")}</p>
+            <p className="mb-0.5 text-xs text-gray-400">{t("portfolio.scale")}</p>
             <p className="font-semibold text-yellow-400">{property.scale}</p>
           </div>
           <div>
-            <p className="mb-0.5 text-xs text-gray-500">{t("portfolio.floors")}</p>
+            <p className="mb-0.5 text-xs text-gray-400">{t("portfolio.floors")}</p>
             <p className="font-semibold text-white">{property.floors}</p>
           </div>
           <div>
-            <p className="mb-0.5 text-xs text-gray-500">
+            <p className="mb-0.5 text-xs text-gray-400">
               {t(property.status === "inProgress" ? "portfolio.usage" : "portfolio.completion")}
             </p>
             <p className="font-semibold text-white">
@@ -74,53 +82,55 @@ const InfoWindow = ({ property, onClose }) => {
 };
 
 /* ───────────────────────── ProjectCard ───────────────────────── */
-const ProjectCard = ({ property, isSelected, onClick }) => {
+const ProjectCard = ({ property, isSelected, onSelect }) => {
   const { t } = useTranslation();
-  const isInProgress = property.hasImage === false;
+  const hasImage = property.hasImage !== false;
+  const category = categoryOf(property);
 
-  const wrapperClass = clsx(
-    "group flex size-full flex-col text-left transition-all duration-200 focus:outline-none",
-    isInProgress
-      ? clsx(
-          "rounded-2xl border bg-[#1c1c1e] p-5 hover:bg-[#242428]",
-          isSelected ? "border-bronze-400 shadow-lg shadow-bronze-500/10" : "border-white/10 hover:border-white/20"
-        )
-      : clsx(
-          "overflow-hidden rounded-xl border bg-gray-900",
-          isSelected ? "border-bronze-400 shadow-lg shadow-bronze-500/10" : "border-gray-700/50 hover:border-gray-600"
-        )
+  // The button's ::after covers the card, so the whole card is clickable while
+  // screen readers and the keyboard get a normal heading with one button.
+  const title = (
+    <button type="button" onClick={onSelect} className="text-left after:absolute after:inset-0 focus:outline-none">
+      {property.title}
+    </button>
   );
 
-  if (isInProgress) {
+  const cardClass = clsx(
+    "group relative flex size-full flex-col border transition-all duration-200",
+    "has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-bronze-400",
+    isSelected && "border-bronze-400 shadow-lg shadow-bronze-500/10"
+  );
+
+  if (!hasImage) {
     return (
-      <button onClick={() => onClick(property)} className={wrapperClass}>
+      <article className={clsx(cardClass, "rounded-2xl bg-[#1c1c1e] p-5 hover:bg-[#242428]", !isSelected && "border-white/10 hover:border-white/20")}>
         <div className="mb-3">
-          <span className="rounded-full bg-green-600/80 px-2.5 py-1 text-xs font-semibold text-white">{t("portfolio.statusInProgress")}</span>
+          <span className="rounded-full bg-green-700 px-2.5 py-1 text-xs font-semibold text-white">{t("portfolio.statusInProgress")}</span>
         </div>
-        <h3 className="mb-1 line-clamp-2 break-keep text-base font-bold leading-snug text-white">
-          {property.title}
-        </h3>
-        <p className="mb-4 text-xs text-gray-500">{property.location}</p>
+        <h2 className="mb-1 line-clamp-2 break-keep text-base font-bold leading-snug text-white">
+          {title}
+        </h2>
+        <p className="mb-4 text-xs text-gray-400">{property.location}</p>
         <div className="mt-auto grid grid-cols-2 gap-y-3 border-t border-white/10 pt-3">
           <div>
-            <p className="mb-0.5 text-xs text-gray-500">{t("portfolio.scale")}</p>
+            <p className="mb-0.5 text-xs text-gray-400">{t("portfolio.scale")}</p>
             <p className="text-sm font-semibold text-yellow-400">{property.scale}</p>
           </div>
           <div>
-            <p className="mb-0.5 text-xs text-gray-500">{t("portfolio.floors")}</p>
+            <p className="mb-0.5 text-xs text-gray-400">{t("portfolio.floors")}</p>
             <p className="text-sm font-semibold text-white">{property.floors}</p>
           </div>
           <div>
-            <p className="mb-0.5 text-xs text-gray-500">{t("portfolio.usage")}</p>
+            <p className="mb-0.5 text-xs text-gray-400">{t("portfolio.usage")}</p>
             <p className="text-sm font-semibold text-white">{property.usage}</p>
           </div>
         </div>
-      </button>
+      </article>
     );
   }
 
   return (
-    <button onClick={() => onClick(property)} className={wrapperClass}>
+    <article className={clsx(cardClass, "overflow-hidden rounded-xl bg-gray-900", !isSelected && "border-gray-700/50 hover:border-gray-600")}>
       <div className="relative aspect-[4/3] shrink-0 overflow-hidden bg-gray-800">
         <img
           src={property.image}
@@ -129,37 +139,32 @@ const ProjectCard = ({ property, isSelected, onClick }) => {
           loading="lazy"
           onError={(e) => { e.currentTarget.style.display = "none"; }}
         />
-        <span className={clsx(
-          "absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-xs font-semibold text-white",
-          (property.filterTag || property.type) === "officetel" ? "bg-blue-600/80"
-            : property.type === "living" ? "bg-red-600/80"
-            : "bg-amber-500/80"
-        )}>
-          {t(`portfolio.${property.filterTag || property.type}`)}
+        <span className={clsx("absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-xs font-semibold", CATEGORY_COLORS[category])}>
+          {t(`portfolio.${category}`)}
         </span>
       </div>
       <div className="flex flex-1 flex-col p-4">
-        <h3 className="mb-3 line-clamp-2 flex-1 break-keep font-bold leading-snug text-white">
-          {property.title}
-        </h3>
+        <h2 className="mb-3 line-clamp-2 flex-1 break-keep font-bold leading-snug text-white">
+          {title}
+        </h2>
         <div className="flex justify-between gap-2 text-sm">
           <div>
-            <p className="mb-0.5 text-xs text-gray-500">{t("portfolio.completion")}</p>
+            <p className="mb-0.5 text-xs text-gray-400">{t("portfolio.completion")}</p>
             <p className="font-semibold text-white">{property.completionYear}</p>
           </div>
           <div className="text-right">
-            <p className="mb-0.5 text-xs text-gray-500">{t("portfolio.scale")}</p>
+            <p className="mb-0.5 text-xs text-gray-400">{t("portfolio.scale")}</p>
             <p className="font-semibold text-yellow-400">{property.scale}</p>
           </div>
         </div>
       </div>
-    </button>
+    </article>
   );
 };
 
 /* ───────────────────────── Portfolio Page ───────────────────────── */
 const Portfolio = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const mapContainerRef = useRef(null);
 
@@ -170,18 +175,18 @@ const Portfolio = () => {
   });
 
   // The filter lives in the URL (?type=living), so links to this page set or clear it.
-  const typeParam = searchParams.get("type");
-  const activeType = ALL_TYPES.includes(typeParam) ? typeParam : "all";
+  // The prerendered HTML lists everything.
+  const typeParam = useHydrated() ? searchParams.get("type") : null;
+  const activeType = CATEGORIES.includes(typeParam) ? typeParam : "all";
   const [selectedProperty, setSelectedProperty] = useState(null);
   const [map, setMap] = useState(null);
-  const [overviewBounds, setOverviewBounds] = useState(null);
 
   // Stats
   const completedCount   = properties.filter((p) => p.status === "completed").length;
   const inProgressCount  = properties.filter((p) => p.status === "inProgress").length;
-  const livingCount      = properties.filter((p) => (p.filterTag || p.type) === "living").length;
-  const commercialCount  = properties.filter((p) => (p.filterTag || p.type) === "commercial").length;
-  const officetelCount   = properties.filter((p) => (p.filterTag || p.type) === "officetel").length;
+  const livingCount      = properties.filter((p) => categoryOf(p) === "living").length;
+  const commercialCount  = properties.filter((p) => categoryOf(p) === "commercial").length;
+  const officetelCount   = properties.filter((p) => categoryOf(p) === "officetel").length;
 
   const selectFilter = (type) => {
     setSelectedProperty(null);
@@ -195,59 +200,54 @@ const Portfolio = () => {
     );
   };
 
-  const handleMarkerClick = (property) => {
-    setSelectedProperty(property);
-    if (map) {
-      const center = new window.kakao.maps.LatLng(property.lat, property.lng);
-      map.setLevel(5);
-      map.panTo(center);
-    }
-  };
+  // A copy, so that picking the same project again moves the map back to it.
+  const selectProperty = (property) => setSelectedProperty({ ...property });
 
   const handleCardClick = (property) => {
-    setSelectedProperty(property);
-    if (map) {
-      const center = new window.kakao.maps.LatLng(property.lat, property.lng);
-      map.setLevel(5);
-      map.panTo(center);
-    }
-    mapContainerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-  };
-
-  const handleCloseOverlay = () => {
-    setSelectedProperty(null);
-    if (map && overviewBounds) {
-      map.setBounds(overviewBounds, 100, 100, 100, 100);
-    }
+    selectProperty(property);
+    mapContainerRef.current?.scrollIntoView({ block: "center" });
   };
 
   const filteredMarkers = useMemo(
     () =>
       activeType === "all"
         ? properties
-        : properties.filter((p) => (p.filterTag || p.type) === activeType),
+        : properties.filter((p) => categoryOf(p) === activeType),
     [activeType]
   );
 
-  useEffect(() => {
-    if (!map) return;
-    setSelectedProperty(null);
-    if (filteredMarkers.length === 0) return;
+  // A link can change the filter too, not only the buttons above the map.
+  useEffect(() => setSelectedProperty(null), [activeType]);
 
-    const bounds = new window.kakao.maps.LatLngBounds();
-    filteredMarkers.forEach((m) =>
-      bounds.extend(new window.kakao.maps.LatLng(m.lat, m.lng))
-    );
+  // Shows the selected project up close, or else all projects of the chosen type.
+  // Also runs when the map appears, as a card can be picked while it is loading.
+  useEffect(() => {
+    if (!map || filteredMarkers.length === 0) return;
+    const { LatLng, LatLngBounds } = window.kakao.maps;
+
+    if (selectedProperty) {
+      map.setLevel(5);
+      map.panTo(new LatLng(selectedProperty.lat, selectedProperty.lng));
+      return;
+    }
+    const bounds = new LatLngBounds();
+    filteredMarkers.forEach((p) => bounds.extend(new LatLng(p.lat, p.lng)));
     map.setBounds(bounds, 100, 100, 100, 100);
-    setOverviewBounds(bounds);
-  }, [filteredMarkers, map]);
+  }, [map, selectedProperty, filteredMarkers]);
 
   const filterButtons = [
-    { id: "all",        label: t("portfolio.all", "All"),             activeClass: "bg-zinc-600" },
-    { id: "living",     label: t("portfolio.living", "주택"),         activeClass: "bg-red-600" },
-    { id: "commercial", label: t("portfolio.commercial", "상업시설"), activeClass: "bg-amber-500" },
-    { id: "officetel",  label: t("portfolio.officetel", "오피스텔"),   activeClass: "bg-blue-600" },
+    { id: "all", activeClass: "bg-zinc-600 text-white" },
+    ...CATEGORIES.map((id) => ({ id, activeClass: CATEGORY_COLORS[id] })),
   ];
+
+  const renderCard = (property) => (
+    <ProjectCard
+      key={property.id}
+      property={localize(property, i18n.language)}
+      isSelected={selectedProperty?.id === property.id}
+      onSelect={() => handleCardClick(property)}
+    />
+  );
 
   return (
     <section
@@ -258,8 +258,8 @@ const Portfolio = () => {
 
         {/* ── Header ── */}
         <div className="mb-8 text-center">
-          <h1 className="special-font text-4xl font-bold text-gray-100 md:text-5xl">
-            {t("portfolio.title", "포트폴리오")}
+          <h1 className="text-4xl font-bold text-gray-100 md:text-5xl">
+            {t("portfolio.title")}
           </h1>
         </div>
 
@@ -290,16 +290,17 @@ const Portfolio = () => {
             return (
               <button
                 key={btn.id}
+                type="button"
                 onClick={() => selectFilter(btn.id)}
                 aria-pressed={isActive}
                 className={clsx(
                   "rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 hover:scale-105",
                   isActive
-                    ? `${btn.activeClass} text-white shadow-lg`
+                    ? `${btn.activeClass} shadow-lg`
                     : "bg-gray-800 text-gray-300 hover:bg-gray-700"
                 )}
               >
-                {btn.label}
+                {t(`portfolio.${btn.id}`)}
               </button>
             );
           })}
@@ -313,7 +314,7 @@ const Portfolio = () => {
           {kakaoLoading || kakaoError ? (
             <div
               style={{ width: "100%", height: "65vh" }}
-              className="flex items-center justify-center bg-gray-900 text-sm text-gray-500"
+              className="flex items-center justify-center bg-gray-900 text-sm text-gray-400"
             >
               {t(kakaoError ? "portfolio.mapUnavailable" : "portfolio.mapLoading")}
             </div>
@@ -329,15 +330,15 @@ const Portfolio = () => {
                 <MapMarker
                   key={property.id}
                   position={{ lat: property.lat, lng: property.lng }}
-                  onClick={() => handleMarkerClick(property)}
+                  onClick={() => selectProperty(property)}
                   image={{
                     src:
                       property.status === "inProgress"
                         ? markerSources.inProgress
-                        : markerSources[property.filterTag || property.type],
+                        : markerSources[categoryOf(property)],
                     size: { width: 42, height: 52 },
                   }}
-                  title={property.title}
+                  title={localize(property, i18n.language).title}
                 />
               ))}
             </Map>
@@ -359,7 +360,10 @@ const Portfolio = () => {
             </div>
           </div>
 
-          <InfoWindow property={selectedProperty} onClose={handleCloseOverlay} />
+          <InfoWindow
+            property={selectedProperty && localize(selectedProperty, i18n.language)}
+            onClose={() => setSelectedProperty(null)}
+          />
         </div>
 
         {/* ── Card grid ── */}
@@ -370,26 +374,12 @@ const Portfolio = () => {
             <>
               {completed.length > 0 && (
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {completed.map((property) => (
-                    <ProjectCard
-                      key={property.id}
-                      property={property}
-                      isSelected={selectedProperty?.id === property.id}
-                      onClick={handleCardClick}
-                    />
-                  ))}
+                  {completed.map(renderCard)}
                 </div>
               )}
               {inProgress.length > 0 && (
                 <div className={`mt-3 grid gap-3 ${inProgress.length === 1 ? "max-w-sm grid-cols-1" : "grid-cols-1 sm:grid-cols-2"}`}>
-                  {inProgress.map((property) => (
-                    <ProjectCard
-                      key={property.id}
-                      property={property}
-                      isSelected={selectedProperty?.id === property.id}
-                      onClick={handleCardClick}
-                    />
-                  ))}
+                  {inProgress.map(renderCard)}
                 </div>
               )}
             </>

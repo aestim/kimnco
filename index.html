@@ -1,11 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="/icon.ico" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- iPhones would turn phone numbers in the HTML into links before React takes the page
+         over, and React would then rebuild the whole page. Our own number is a real link. -->
+    <meta name="format-detection" content="telephone=no" />
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QTYZE8Y75Y"></script>
     <script>
@@ -14,26 +17,25 @@
       gtag('js', new Date());
       gtag('config', 'G-QTYZE8Y75Y');
     </script>
+    <!-- Body font (Pretendard, only the parts each page needs). media + onload loads it
+         without holding up the first paint if the font server is slow. -->
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+      media="print"
+      onload="this.media='all'"
     />
-    <!-- SEO:START -->
-    <title>Kim&Co | 종합 부동산 투자 개발 및 미래 가치 창조</title>
-    <meta name="description" content="주식회사 킴앤코는 1992년부터 종합 부동산 투자개발을 선도해왔습니다. 주거·상업시설 개발의 성공 포트폴리오를 확인하세요.">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Kim&amp;Co">
-    <meta property="og:title" content="Kim&Co | 종합 부동산 투자 개발 및 미래 가치 창조">
-    <meta property="og:description" content="주식회사 킴앤코는 1992년부터 종합 부동산 투자개발을 선도해왔습니다.">
-    <meta property="og:url" content="https://kimnco.co.kr/ko">
-    <meta property="og:image" content="https://kimnco.co.kr/img/og-image.jpg">
-    <meta property="og:locale" content="ko_KR">
-    <meta name="twitter:card" content="summary_large_image">
-    <!-- SEO:END -->
+    <!-- scripts/prerender.mjs puts each page's title, description and link-preview tags here
+         and the page itself in #root. -->
+    <!--page-head-->
   </head>
   <body>
+    <!-- Cloudflare hides email addresses in the HTML from bots by rewriting them, and React
+         would then rebuild the whole page. email_off keeps it from doing that. -->
+    <!--email_off-->
     <div id="root"></div>
+    <!--/email_off-->
     <script type="module" src="/src/main.jsx"></script>
     <!-- Kakao Maps SDK is loaded on demand by the Portfolio page (useKakaoLoader). -->
   </body>

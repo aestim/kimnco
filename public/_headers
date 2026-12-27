@@ -18,6 +18,6 @@
 /fonts/*
   Cache-Control: public, max-age=86400
 
-# No rule for /assets/* on purpose. A missing file gets index.html with a 200
-# (SPA fallback) and these rules apply to that response too, so a long max-age
-# could pin HTML under a script URL. The default revalidates with an ETag.
+# No rule for /assets/* on purpose. These rules apply to 404 answers too, so a
+# long max-age could make browsers keep a "not found" for a script that a deploy
+# brings a moment later. The default revalidates with an ETag.

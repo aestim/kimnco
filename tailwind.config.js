@@ -1,12 +1,17 @@
+// Body font. The system fonts show until Pretendard arrives (index.html).
+const pretendard = [
+  '"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui',
+  '"Apple SD Gothic Neo"', '"Noto Sans KR"', '"Malgun Gothic"', 'sans-serif',
+];
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       fontFamily: {
-        manrope: ['Pretendard', 'sans-serif'],
-        playfair: ['Pretendard', 'sans-serif'],
-        display: ['Anton', 'Pretendard', 'sans-serif'],
+        sans: pretendard,
+        display: ['Anton', ...pretendard],
       },
       colors: {
         midnight: {
@@ -35,7 +40,7 @@ export default {
           200: "#e5e5e5",
           300: "#d4d4d4",
           400: "#a3a3a3",
-          500: "#737373",
+          500: "#858585", // 5:1 on the lightest dark background (WCAG AA needs 4.5)
         },
         blue: { // Keeping basic blues just in case, but muting them
           50: "#DFDFF0",

@@ -10,8 +10,8 @@
     // matching the canonical URLs, hreflang and sitemap. The default
     // (auto-trailing-slash) 307-redirects /ko/portfolio -> /ko/portfolio/.
     "html_handling": "drop-trailing-slash",
-    // Unknown routes serve index.html with 200 (SPA fallback),
-    // same behavior as Cloudflare Pages / our previous Vercel rewrite.
-    "not_found_handling": "single-page-application"
+    // Unknown addresses get the nearest 404.html (ko, en or the root one) with a
+    // real 404 status. scripts/prerender.mjs writes them.
+    "not_found_handling": "404-page"
   }
 }

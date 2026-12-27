@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import { useEffect, useRef } from "react";
+import { preload } from "react-dom";
 
 const Hero = () => {
   const { t } = useTranslation();
@@ -8,6 +9,10 @@ const Hero = () => {
   const currentLang = lang || "ko";
   const stats = t("hero.stats", { returnObjects: true });
   const videoRef = useRef(null);
+
+  // The two files the first screen waits for.
+  preload("/img/hero-poster.webp", { as: "image", fetchPriority: "high" });
+  preload("/fonts/Anton-Regular-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
 
   useEffect(() => {
     const v = videoRef.current;
@@ -30,6 +35,7 @@ const Hero = () => {
         muted
         playsInline
         preload="none"
+        aria-hidden="true"
         className="absolute inset-0 size-full object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-midnight-950" />

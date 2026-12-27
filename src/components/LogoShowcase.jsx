@@ -1,18 +1,26 @@
 const logoIconsList = [
   {
     imgPath: "/img/logos/logo1.webp",
+    width: 130,
+    height: 45,
     name: "ICONIX"
   },
   {
     imgPath: "/img/logos/logo2.svg",
+    width: 611,
+    height: 400,
     name: "We've"
   },
   {
     imgPath: "/img/logos/logo3.svg",
+    width: 365,
+    height: 195,
     name: "Xi"
   },
   {
     imgPath: "/img/logos/logo4.svg",
+    width: 57,
+    height: 47,
     name: "Blooming"
   },
 ];
@@ -24,13 +32,16 @@ const MARQUEE_COPIES = 8;
 const LogoIcon = ({ icon, isCopy }) => {
   return (
     <div
-      className="marquee-item flex flex-none items-center justify-center"
+      className="flex flex-none items-center justify-center"
       aria-hidden={isCopy || undefined}
     >
       <img
         src={icon.imgPath}
         alt={isCopy ? "" : icon.name}
-        className="max-h-10 w-auto"
+        width={icon.width}
+        height={icon.height}
+        loading="lazy"
+        className="h-10 w-auto max-w-none"
       />
     </div>
   );

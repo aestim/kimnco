@@ -7,7 +7,7 @@ const Timeline = () => {
   const highlights = t("timeline.highlights", { returnObjects: true });
 
   return (
-    <section id="history" className="section-padding bg-midnight-950 font-manrope text-silver-100">
+    <section id="history" className="section-padding bg-midnight-950 text-silver-100">
       <div className="section-container">
         <ScrollReveal>
           <SectionHeader

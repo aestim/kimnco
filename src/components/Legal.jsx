@@ -1,13 +1,13 @@
-import { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import { MdOutlineDoNotDisturbAlt } from "react-icons/md";
+import { useHydrated } from "../useHydrated";
 
-// Determines the active tab from the URL hash. Defaults to 'privacy'.
-const getTabFromHash = (hash) => {
-  return hash === '#noemail' ? 'noemail' : 'privacy';
-};
+const TABS = [
+  { id: 'privacy', labelKey: 'footer.privacyPolicy' },
+  { id: 'noemail', labelKey: 'footer.noEmail' },
+];
 
 // --- Reusable Sub-Components for Content ---
 
@@ -58,7 +58,7 @@ const PrivacyContent = () => {
 
       {/* Table of Contents */}
       <div className="mb-12 rounded-lg border border-gray-700 bg-gray-900/50 p-6">
-        <h3 className="mb-3 text-lg font-semibold text-gray-200">{t('privacy.contents_title')}</h3>
+        <h2 className="mb-3 text-lg font-semibold text-gray-200">{t('privacy.contents_title')}</h2>
         <ol className="list-inside list-decimal space-y-2 text-gray-400">
           {tocItems.map((item, index) => (
             <li key={index}>{item.substring(item.indexOf(' ') + 1)}</li>
@@ -122,7 +122,7 @@ const NoEmailContent = () => {
       <MdOutlineDoNotDisturbAlt className="mx-auto mb-6 text-6xl text-blue-400" />
       <div className="rounded-lg border border-gray-700 bg-gray-900/50 p-8 text-left">
         <p className="leading-relaxed text-gray-300">{t('noemail.p1')}</p>
-        <p className="mt-6 text-sm text-gray-500">{t('noemail.p2')}</p>
+        <p className="mt-6 text-sm text-gray-400">{t('noemail.p2')}</p>
       </div>
     </div>
   );
@@ -130,47 +130,35 @@ const NoEmailContent = () => {
 
 const LegalPage = () => {
   const { t } = useTranslation();
-  const location = useLocation();
+  const { hash } = useLocation();
 
-  const [activeTab, setActiveTab] = useState(getTabFromHash(location.hash));
+  // The tab lives in the URL (/legal#noemail). The prerendered HTML has the default one.
+  const activeTab = useHydrated() && hash === '#noemail' ? 'noemail' : 'privacy';
 
-  // Effect to update the tab when the URL hash changes
-  useEffect(() => {
-    setActiveTab(getTabFromHash(location.hash));
-  }, [location.hash]);
-
-  // --- Main Component Render ---
   return (
     <div className="min-h-screen bg-black text-white">
       <div className="container mx-auto px-6 py-24 md:px-12 md:py-32">
         <div className="mx-auto max-w-4xl">
-          <h1 className="special-font mb-8 pb-4 text-4xl font-bold text-gray-100 md:text-5xl">
-            {activeTab === 'privacy'
-              ? t('footer.privacyPolicy')
-              : t('footer.noEmail')
-            }
+          <h1 className="mb-8 pb-4 text-4xl font-bold text-gray-100 md:text-5xl">
+            {t(TABS.find((tab) => tab.id === activeTab).labelKey)}
           </h1>
 
-          {/* Tab Buttons */}
+          {/* Tabs */}
           <div className="flex space-x-2 border-b border-gray-700">
-            <button
-              onClick={() => setActiveTab('privacy')}
-              className={clsx("px-6 py-3 text-sm font-semibold transition-colors duration-200 md:text-base", {
-                "border-b-2 border-blue-500 text-white": activeTab === 'privacy',
-                "text-gray-500 hover:text-gray-300": activeTab !== 'privacy'
-              })}
-            >
-              {t('footer.privacyPolicy')}
-            </button>
-            <button
-              onClick={() => setActiveTab('noemail')}
-              className={clsx("px-6 py-3 text-sm font-semibold transition-colors duration-200 md:text-base", {
-                "border-b-2 border-blue-500 text-white": activeTab === 'noemail',
-                "text-gray-500 hover:text-gray-300": activeTab !== 'noemail'
-              })}
-            >
-              {t('footer.noEmail')}
-            </button>
+            {TABS.map(({ id, labelKey }) => (
+              <Link
+                key={id}
+                to={`#${id}`}
+                replace
+                aria-current={id === activeTab ? 'true' : undefined}
+                className={clsx("px-6 py-3 text-sm font-semibold transition-colors duration-200 md:text-base", {
+                  "border-b-2 border-blue-500 text-white": id === activeTab,
+                  "text-gray-400 hover:text-gray-200": id !== activeTab
+                })}
+              >
+                {t(labelKey)}
+              </Link>
+            ))}
           </div>
 
           {/* Conditionally Rendered Content */}

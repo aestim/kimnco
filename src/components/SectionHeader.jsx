@@ -1,12 +1,12 @@
 // The heading of a section, or of a whole page with as="h1".
-const SectionHeader = ({ as: Heading = "h2", eyebrow, title, description, light = false }) => (
+const SectionHeader = ({ as: Heading = "h2", eyebrow, title, description }) => (
   <div>
     {eyebrow && (
       <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-bronze-500">
         {eyebrow}
       </p>
     )}
-    <Heading className={`heading ${light ? "text-midnight-800" : "text-silver-100"}`}>
+    <Heading className="heading text-silver-100">
       {title}
     </Heading>
     {description && (

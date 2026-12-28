@@ -83,7 +83,7 @@ const Contact = () => {
       <div className="section-container grid gap-7 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12">
         <div className="lg:col-span-5">
           <SectionHeader as="h1" title={title} description={description} />
-          <div className="mt-4 flex items-center gap-3 lg:mt-10 lg:block">
+          <div className="mt-4 flex items-center gap-3 lg:mt-10 lg:flex-col lg:items-start lg:gap-1">
             <span className="text-sm text-silver-400">{t("footer.tel")}</span>
             <a
               href={`tel:${t("footer.telNo").replace(/[^+\d]/g, "")}`}

@@ -54,12 +54,9 @@ const Hero = () => {
             </Link>
           </div>
 
-          <dl className="mt-10 grid grid-cols-[0.88fr_1.12fr] gap-y-6 border-t border-white/30 pt-6 sm:mt-14 md:grid-cols-[1fr_1fr_1fr_1.2fr] md:divide-x md:divide-white/25 md:pt-8 xl:grid-cols-4">
+          <dl className="mt-16 grid grid-cols-[0.88fr_1.12fr] gap-y-6 sm:mt-20 md:grid-cols-[1fr_1fr_1fr_1.2fr] md:gap-x-6 lg:mt-[5.5rem] xl:grid-cols-4">
             {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="flex flex-col max-md:even:border-l max-md:even:border-white/25 max-md:even:pl-3 md:pl-5 md:first:pl-0 lg:pl-8"
-              >
+              <div key={stat.label} className="flex flex-col max-md:even:pl-3">
                 <dt className="mt-1.5 break-keep text-xs font-medium text-silver-200 min-[390px]:text-sm">
                   {stat.label}
                 </dt>

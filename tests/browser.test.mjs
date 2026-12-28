@@ -208,6 +208,22 @@ test("copy link shares only the selected project and the current language", asyn
   assert.equal(await page.evaluate(() => window.copiedURL), site + "/en/portfolio?project=13");
 });
 
+test("the phone number sits below its label on desktop and beside it on mobile", async (t) => {
+  const { page } = await open(t, "/ko/contact", DESKTOP);
+  const number = page.locator("#contact a[href^='tel:']");
+  const label = page.locator("#contact").getByText("전화", { exact: true });
+  const desktopLabel = await label.boundingBox();
+  const desktopNumber = await number.boundingBox();
+  assert.ok(desktopNumber.y >= desktopLabel.y + desktopLabel.height);
+  assert.equal(desktopNumber.x, desktopLabel.x);
+
+  await page.setViewportSize(PHONE);
+  const mobileLabel = await label.boundingBox();
+  const mobileNumber = await number.boundingBox();
+  assert.ok(mobileNumber.x > mobileLabel.x + mobileLabel.width);
+  assert.ok(mobileLabel.y >= mobileNumber.y && mobileLabel.y < mobileNumber.y + mobileNumber.height);
+});
+
 test("the mobile IR form starts above the address and confirms the request", async (t) => {
   const { page } = await open(t, "/ko", PHONE);
   await page.locator("main a[href$='intent=ir']").first().click();

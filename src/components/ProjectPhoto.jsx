@@ -41,9 +41,10 @@ const ProjectPhoto = ({ property, className, eager = false }) => {
   const classes = clsx("size-full object-cover", className);
   if (!property.image) return <FloorSketch floors={property.en.floors} className={classes} />;
 
+  // The old collages were cached under the same filenames as the single photos.
   return (
     <img
-      src={property.image}
+      src={`${property.image}?v=2`}
       alt={property.title}
       className={classes}
       loading={eager ? "eager" : "lazy"}

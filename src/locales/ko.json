@@ -12,24 +12,24 @@
     "ctaIR": "IR 자료 요청",
     "stats": [
       {
-        "value": "1조 원 이상",
-        "label": "누적 사업비",
-        "sub": "1992년 이후"
+        "value": "1조",
+        "unit": " 원 이상",
+        "label": "누적 사업비"
       },
       {
-        "value": "30년 이상",
-        "label": "개발 경력",
-        "sub": "주거·상업시설"
+        "value": "30",
+        "unit": "년 이상",
+        "label": "부동산 개발 경력"
       },
       {
-        "value": "11건",
-        "label": "준공 실적",
-        "sub": "수도권·충남"
+        "value": "11",
+        "unit": "건",
+        "label": "준공 프로젝트"
       },
       {
-        "value": "6,400 이상",
-        "label": "아파트·오피스텔",
-        "sub": "누적 공급(세대·실)"
+        "value": "6,400",
+        "unit": "세대(실) 이상",
+        "label": "아파트·오피스텔 공급"
       }
     ]
   },
@@ -269,7 +269,10 @@
     "mapLoading": "지도를 불러오고 있습니다.",
     "mapUnavailable": "지도를 불러오지 못했습니다. 목록에서 프로젝트를 선택해 주세요.",
     "list": "목록",
-    "map": "지도"
+    "map": "지도",
+    "copyLink": "링크 복사",
+    "linkCopied": "복사 완료",
+    "linkLabel": "프로젝트 주소"
   },
   "footer": {
     "quickLinks": "바로가기",
@@ -320,7 +323,12 @@
       "ir": "[IR 자료 요청] 회사 소개서와 IR 자료를 보내 주세요."
     },
     "privacyNotice": "문의에 답변하기 위해 성함, 이메일 주소, 문의 내용을 수집하고 문의 처리가 끝난 뒤 1년간 보관합니다. 문의를 보내면 이메일 발송을 위해 입력하신 정보가 미국에 있는 EmailJS 서버로 전송됩니다. 국외 이전을 원하지 않으시면 전화로 문의해 주세요.",
-    "privacyNoticeLink": "개인정보 처리방침 보기"
+    "privacyNoticeLink": "개인정보 처리방침 보기",
+    "irTitle": "IR 자료 요청",
+    "irDescription": "회사 소개서와 IR 자료를 받으실 이메일 주소를 남겨 주세요.",
+    "partnershipTitle": "사업 제휴 문의",
+    "partnershipDescription": "제안하실 사업의 위치와 협력 내용을 알려 주세요.",
+    "investmentTitle": "투자 문의"
   },
   "privacy": {
     "title": "개인정보 처리방침",

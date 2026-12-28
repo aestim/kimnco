@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { flushSync } from "react-dom";
 import { Map, MapMarker, useKakaoLoader } from "react-kakao-maps-sdk";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
 import { MdClose } from "react-icons/md";
-import { FiExternalLink } from "react-icons/fi";
+import { FiExternalLink, FiLink } from "react-icons/fi";
 
+import { projectPath } from "../site";
 import { localize, pins, properties } from "../data/properties";
 import { useHydrated } from "../useHydrated";
 import ProjectPhoto from "./ProjectPhoto";
@@ -14,6 +14,44 @@ import SectionHeader from "./SectionHeader";
 
 const CATEGORIES = ["living", "commercial", "officetel"];
 const categoryOf = (property) => property.filterTag || property.type;
+
+const ProjectLink = ({ id }) => {
+  const { t, i18n } = useTranslation();
+  const [result, setResult] = useState(null);
+  const copy = async () => {
+    const url = new URL(projectPath(i18n.language, id), window.location.origin).href;
+    try {
+      await navigator.clipboard.writeText(url);
+      setResult("copied");
+    } catch {
+      // Let the visitor copy the address manually if clipboard access is disabled.
+      setResult(url);
+    }
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={copy}
+        className="flex grow items-center justify-center gap-1.5 rounded-full border border-white/30 px-3 py-2.5 text-xs font-semibold text-white hover:border-white/60"
+      >
+        <FiLink aria-hidden="true" />
+        <span aria-live="polite">{t(result === "copied" ? "portfolio.linkCopied" : "portfolio.copyLink")}</span>
+      </button>
+      {result && result !== "copied" && (
+        <input
+          readOnly
+          aria-label={t("portfolio.linkLabel")}
+          value={result}
+          onFocus={(event) => event.target.select()}
+          className="min-w-0 basis-full rounded bg-white/10 p-2 text-sm text-white"
+          onClick={(event) => event.currentTarget.select()}
+        />
+      )}
+    </>
+  );
+};
 
 const Fact = ({ label, highlight, children }) => (
   <div>
@@ -72,15 +110,18 @@ const InfoWindow = ({ ref, property, onClose }) => {
           <YearOrUsage property={property} />
         </dl>
 
-        <a
-          href={property.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 flex items-center justify-center gap-1.5 rounded-full border border-white/30 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/10"
-        >
-          {t("portfolio.viewOnKakaoMap")}
-          <FiExternalLink className="shrink-0" size={12} />
-        </a>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <a
+            href={property.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex grow items-center justify-center gap-1.5 rounded-full border border-white/30 px-3 py-2.5 text-xs font-semibold text-white hover:border-white/60"
+          >
+            {t("portfolio.viewOnKakaoMap")}
+            <FiExternalLink aria-hidden="true" />
+          </a>
+          <ProjectLink key={property.title} id={property.id} />
+        </div>
       </div>
     </div>
   );
@@ -92,9 +133,10 @@ const ProjectCard = ({ property, isSelected, onSelect }) => {
 
   return (
     <article
+      data-project-id={property.id}
       data-selected={isSelected || undefined}
       className={clsx(
-        "card-surface group relative flex flex-col overflow-hidden",
+        "card-surface group relative flex scroll-mt-24 flex-col overflow-hidden",
         "has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-bronze-400",
         isSelected && "border-bronze-400 hover:border-bronze-400"
       )}
@@ -140,72 +182,77 @@ const Portfolio = () => {
     libraries: ["services"],
   });
 
-  // The filter lives in the URL (?type=living), so links to this page set or clear it.
-  // The prerendered HTML lists everything.
-  const typeParam = useHydrated() ? searchParams.get("type") : null;
+  // Derive the selection from the URL for direct visits, refresh, Back and Forward.
+  const hydrated = useHydrated();
+  const { pathname, state } = useLocation();
+  const navigate = useNavigate();
+  const typeParam = hydrated ? searchParams.get("type") : null;
   const activeType = CATEGORIES.includes(typeParam) ? typeParam : "all";
-  // Phones and tablets show either the list or the map. Wide screens always show both.
-  const [view, setView] = useState("list");
-  const [selectedProperty, setSelectedProperty] = useState(null);
+  const shown = useMemo(
+    () => activeType === "all" ? properties : properties.filter((p) => categoryOf(p) === activeType),
+    [activeType]
+  );
+  const projectId = hydrated ? searchParams.get("project") : null;
+  const selectedProperty = shown.find((p) => String(p.id) === projectId);
+  const mapView = hydrated && searchParams.get("view") === "map";
+  const view = selectedProperty || mapView ? "map" : "list";
   const [map, setMap] = useState(null);
 
-  const selectFilter = (type) => {
-    setSelectedProperty(null);
-    setSearchParams(
-      (prev) => {
-        if (type === "all") prev.delete("type");
-        else prev.set("type", type);
-        return prev;
-      },
-      { replace: true }
-    );
+  const updateView = (key, value) => {
+    const next = new URLSearchParams(searchParams);
+    next.delete("project");
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setSearchParams(next, { replace: true });
   };
 
-  // A copy, so that picking the same project again moves the map back to it.
-  const selectProperty = (property) => setSelectedProperty({ ...property });
-
-  const scrollToCard = (options) =>
-    listRef.current.querySelector("[data-selected]")?.scrollIntoView(options);
-
-  // flushSync: the page has to show the new selection or view before it can scroll there.
-  const handleCardClick = (property) => {
-    flushSync(() => {
-      selectProperty(property);
-      setView("map");
+  const selectProperty = (property) => {
+    const next = new URLSearchParams(searchParams);
+    next.set("project", property.id);
+    // Keep a single detail entry when switching projects on the map.
+    setSearchParams(next, {
+      replace: !!selectedProperty,
+      state: selectedProperty ? state : { fromPortfolio: pathname },
     });
-    mapRef.current.scrollIntoView({ block: "nearest" });
-    // Phones hide the list, and the card with it, so the keyboard moves on to the details.
-    infoRef.current.focus({ preventScroll: true });
   };
 
-  // Back to the card, or to the list/map switch where the list is hidden.
   const handleInfoClose = () => {
-    const card = listRef.current.querySelector("[data-selected] button");
-    const target = card?.offsetParent ? card : viewRef.current.querySelector("[aria-pressed=true]");
-    setSelectedProperty(null);
-    target.focus({ preventScroll: true });
-  };
-
-  const handleMarkerClick = (property) => {
-    flushSync(() => selectProperty(property));
-    scrollToCard({ block: "nearest" });
+    if (state?.fromPortfolio === pathname) {
+      navigate(-1);
+      return;
+    }
+    // A home card or shared link has no previous list entry.
+    updateView("view", mapView ? "map" : null);
   };
 
   const handleViewChange = (nextView) => {
-    flushSync(() => setView(nextView));
-    if (nextView === "list") scrollToCard({ block: "center", behavior: "instant" });
+    if (nextView === view) return;
+    if (selectedProperty && !mapView) handleInfoClose();
+    else updateView("view", nextView === "map" ? "map" : null);
   };
 
-  const shown = useMemo(
-    () =>
-      activeType === "all"
-        ? properties
-        : properties.filter((p) => categoryOf(p) === activeType),
-    [activeType]
-  );
-
-  // A link can change the filter too, not only the buttons on this page.
-  useEffect(() => setSelectedProperty(null), [activeType]);
+  // Restore focus for both the close button and browser Back.
+  const lastProject = useRef(null);
+  useEffect(() => {
+    const previous = lastProject.current;
+    lastProject.current = selectedProperty;
+    if (selectedProperty) {
+      const card = listRef.current.querySelector("[data-selected]");
+      const options = { block: "nearest", behavior: "instant" };
+      if (card?.offsetParent) card.scrollIntoView(options);
+      // The sticky map slides off screen when the footer comes into view.
+      mapRef.current.scrollIntoView(options);
+      infoRef.current.focus({ preventScroll: true });
+    } else if (previous) {
+      const card = listRef.current.querySelector(`[data-project-id="${previous.id}"]`);
+      if (card?.offsetParent) {
+        card.scrollIntoView({ block: "nearest", behavior: "instant" });
+        card.querySelector("button").focus({ preventScroll: true });
+      } else if (mapView) {
+        viewRef.current.querySelector("[aria-pressed=true]").focus({ preventScroll: true });
+      }
+    }
+  }, [selectedProperty, mapView]);
 
   // Shows the selected project up close, or else all projects of the chosen type.
   // Also runs when the map appears, as a card can be picked while it is loading.
@@ -282,7 +329,7 @@ const Portfolio = () => {
               <button
                 key={id}
                 type="button"
-                onClick={() => selectFilter(id)}
+                onClick={() => updateView("type", id === "all" ? null : id)}
                 aria-pressed={id === activeType}
                 className={clsx(
                   "rounded-full border px-3 py-2.5 text-sm font-semibold transition-colors sm:px-4",
@@ -309,7 +356,7 @@ const Portfolio = () => {
                       key={property.id}
                       property={localize(property, i18n.language)}
                       isSelected={selectedProperty?.id === property.id}
-                      onSelect={() => handleCardClick(property)}
+                      onSelect={() => selectProperty(property)}
                     />
                   ))}
                 </div>
@@ -325,7 +372,9 @@ const Portfolio = () => {
             view === "list" && "max-lg:hidden"
           )}
         >
-          {kakaoLoading || kakaoError ? (
+          {kakaoError && selectedProperty ? (
+            <ProjectPhoto property={localize(selectedProperty, i18n.language)} className="opacity-60" />
+          ) : kakaoLoading || kakaoError ? (
             <p className="flex h-full items-center justify-center text-sm text-silver-400">
               {t(kakaoError ? "portfolio.mapUnavailable" : "portfolio.mapLoading")}
             </p>
@@ -335,7 +384,7 @@ const Portfolio = () => {
                 <MapMarker
                   key={property.id}
                   position={{ lat: property.lat, lng: property.lng }}
-                  onClick={() => handleMarkerClick(property)}
+                  onClick={() => selectProperty(property)}
                   image={{ src: pins[property.status], size: { width: 32, height: 40 } }}
                   title={localize(property, i18n.language).title}
                 />
@@ -343,14 +392,16 @@ const Portfolio = () => {
             </Map>
           )}
 
-          <ul className="absolute bottom-4 right-4 z-10 space-y-1.5 rounded-xl bg-midnight-900/90 px-3.5 py-3 text-xs text-silver-200">
-            {["completed", "inProgress"].map((status) => (
-              <li key={status} className="flex items-center gap-2">
-                <img src={pins[status]} alt="" className="h-4 w-auto" />
-                {t(status === "inProgress" ? "portfolio.statusInProgress" : "portfolio.statusCompleted")}
-              </li>
-            ))}
-          </ul>
+          {!kakaoLoading && !kakaoError && (
+            <ul className="absolute bottom-4 right-4 z-10 space-y-1.5 rounded-xl bg-midnight-900/90 px-3.5 py-3 text-xs text-silver-200">
+              {["completed", "inProgress"].map((status) => (
+                <li key={status} className="flex items-center gap-2">
+                  <img src={pins[status]} alt="" className="h-4 w-auto" />
+                  {t(status === "inProgress" ? "portfolio.statusInProgress" : "portfolio.statusCompleted")}
+                </li>
+              ))}
+            </ul>
+          )}
 
           <InfoWindow
             key={selectedProperty?.id}

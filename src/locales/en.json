@@ -13,23 +13,23 @@
     "stats": [
       {
         "value": "₩1T+",
-        "label": "Total Project Costs",
-        "sub": "Since 1992"
+        "unit": "",
+        "label": "Total Project Costs"
       },
       {
-        "value": "30+ years",
-        "label": "Experience",
-        "sub": "Real Estate Development"
+        "value": "30+",
+        "unit": "",
+        "label": "Years of Experience"
       },
       {
         "value": "11",
-        "label": "Completed Projects",
-        "sub": "Greater Seoul & South Chungcheong"
+        "unit": "",
+        "label": "Completed Projects"
       },
       {
         "value": "6,400+",
-        "label": "Units Delivered",
-        "sub": "Apartments & Officetels"
+        "unit": "",
+        "label": "Units Delivered"
       }
     ]
   },
@@ -126,7 +126,10 @@
     "mapLoading": "Loading the map…",
     "mapUnavailable": "The map couldn’t load. Select a project from the list to see its details.",
     "list": "List",
-    "map": "Map"
+    "map": "Map",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "linkLabel": "Project URL"
   },
   "timeline": {
     "mainTitle": "Our History",
@@ -320,7 +323,12 @@
       "ir": "[Investor materials] Please send me your company profile and investor materials."
     },
     "privacyNotice": "We collect your name, email address and message to respond to your inquiry. We keep these details for one year after we resolve your inquiry. We send your information to EmailJS servers in the United States to deliver your message. If you prefer to avoid this transfer, please call us instead.",
-    "privacyNoticeLink": "Read our Privacy Policy"
+    "privacyNoticeLink": "Read our Privacy Policy",
+    "irTitle": "Request Investor Materials",
+    "irDescription": "Enter your email address so we can send you our company profile and investor materials.",
+    "partnershipTitle": "Partnership Inquiry",
+    "partnershipDescription": "Tell us about the site and how you’d like to work together.",
+    "investmentTitle": "Investment Inquiry"
   },
   "privacy": {
     "title": "Privacy Policy",

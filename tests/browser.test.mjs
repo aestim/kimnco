@@ -121,8 +121,9 @@ for (const viewport of [PHONE, ...PHONE_SIDEWAYS]) {
     await assertReachable(close, "the close button after scrolling");
 
     await close.press("Enter");
-    assert.equal(await details.count(), 0, "closed");
-    assert.equal(await page.evaluate(() => document.activeElement.textContent), "Map", "the focus is on the list/map switch");
+    await details.waitFor({ state: "detached" });
+    await page.locator("article button:focus").waitFor();
+    assert.ok(await page.locator("article button").first().evaluate((element) => element === document.activeElement));
   });
 }
 
@@ -131,7 +132,90 @@ test("closing the project details on a wide screen leads back to the card", asyn
   const card = page.locator("article button").nth(1);
   await card.press("Enter");
   await page.getByRole("button", { name: "Close" }).press("Enter");
+  await page.locator("article button:focus").waitFor();
   assert.ok(await card.evaluate((element) => element === document.activeElement));
+});
+
+test("the last project opens with the close button in view above the footer", async (t) => {
+  const { page } = await open(t, "/ko/portfolio?type=living", DESKTOP);
+  const card = page.locator("article button").last();
+  await page.locator("button[aria-pressed=true]").filter({ hasText: "아파트" }).waitFor();
+  await card.evaluate((element) => element.scrollIntoView({ block: "center" }));
+  await card.click();
+  const close = page.getByRole("button", { name: "닫기" });
+  await close.waitFor();
+  await assertReachable(close, "last project close button");
+});
+
+test("home project links open the selected detail and preserve it on reload", async (t) => {
+  const { page, errors } = await open(t, "/ko", PHONE);
+  const projects = page.locator("#projects");
+  assert.ok((await projects.boundingBox()).y < (await page.locator("#intro").boundingBox()).y);
+  const links = projects.locator("article a:has(h3)");
+  const preview = links.last();
+  const title = await preview.locator("h3").textContent();
+  const href = await preview.getAttribute("href");
+  assert.match(href, /^\/ko\/portfolio\?project=\d+$/);
+  await preview.click();
+  const detail = page.getByRole("group", { name: title, exact: true });
+  await detail.waitFor();
+  assert.equal(page.url(), site + href);
+  await page.reload();
+  await detail.waitFor();
+  await detail.getByRole("button", { name: "닫기" }).click();
+  await page.locator("article button:focus").waitFor();
+  assert.equal(await page.locator("article button:focus").textContent(), title);
+  assert.equal(page.url(), site + "/ko/portfolio");
+  assert.deepEqual(errors, []);
+});
+
+test("Back restores the filtered list and Forward reopens the project", async (t) => {
+  const { page, errors } = await open(t, "/en/portfolio?type=living", PHONE);
+  await page.locator("button[aria-pressed=true]").filter({ hasText: "Apartments" }).waitFor();
+  const card = page.locator("article button").last();
+  const title = await card.textContent();
+  await card.click();
+  const detail = page.getByRole("group", { name: title, exact: true });
+  await detail.waitFor();
+  const address = page.url();
+  assert.match(address, /type=living&project=\d+$/);
+  await page.goBack();
+  await page.locator("article button:focus").waitFor();
+  assert.equal(page.url(), site + "/en/portfolio?type=living");
+  assert.ok(await card.evaluate((element) => element === document.activeElement));
+  await page.goForward();
+  await detail.waitFor();
+  assert.equal(page.url(), address);
+  await detail.getByRole("button", { name: "Close" }).click();
+  await page.waitForURL(site + "/en/portfolio?type=living");
+  assert.deepEqual(errors, []);
+});
+
+test("copy link shares only the selected project and the current language", async (t) => {
+  const { page } = await open(t, "/ko/portfolio?type=commercial&project=13", DESKTOP);
+  const copy = page.getByRole("button", { name: "링크 복사" });
+  await copy.waitFor();
+  // Don't write to the system clipboard during a test.
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (url) => { window.copiedURL = url; } },
+    });
+  });
+  await copy.click();
+  assert.equal(await page.evaluate(() => window.copiedURL), site + "/ko/portfolio?project=13");
+  await page.locator("header a[lang=en]").click();
+  await page.getByRole("button", { name: "Copy link" }).click();
+  assert.equal(await page.evaluate(() => window.copiedURL), site + "/en/portfolio?project=13");
+});
+
+test("the mobile IR form starts above the address and confirms the request", async (t) => {
+  const { page } = await open(t, "/ko", PHONE);
+  await page.locator("main a[href$='intent=ir']").first().click();
+  await page.locator("h1").filter({ hasText: "IR 자료 요청" }).waitFor();
+  assert.match(await page.inputValue("#message"), /IR/);
+  const message = await page.locator("#message").boundingBox();
+  assert.ok(message.y < PHONE.height);
+  assert.ok(message.y < (await page.locator("#contact dl").boundingBox()).y);
 });
 
 for (const path of ["/ko/Portfolio", "/en/CONTACT", "/ko/unknown"]) {

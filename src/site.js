@@ -6,3 +6,6 @@ export const PAGES = ["home", "portfolio", "contact", "legal"];
 
 export const pagePath = (lang, page) =>
   page === "home" ? `/${lang}` : `/${lang}/${page}`;
+
+// The portfolio is a prerendered page. Project links also work on a direct visit.
+export const projectPath = (lang, id) => `${pagePath(lang, "portfolio")}?project=${id}`;

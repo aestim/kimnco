@@ -22,8 +22,10 @@ const HomePage = () => {
   return (
     <>
       <Hero />
-      <CompanyIntro />
-      <PortfolioPreview />
+      <div className="grid grid-cols-1">
+        <CompanyIntro />
+        <PortfolioPreview />
+      </div>
       <BusinessAreas />
       <Partners />
       <Timeline />

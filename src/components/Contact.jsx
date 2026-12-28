@@ -22,9 +22,13 @@ const Contact = () => {
   const [loading, setLoading] = useState(false);
 
   // Links like /contact?intent=ir start the message for the visitor.
-  const intent = searchParams.get("intent");
-  const prefillKey = `contact.prefill.${intent}`;
-  const prefill = intent && t(prefillKey) !== prefillKey ? t(prefillKey) : "";
+  const intent = hydrated ? searchParams.get("intent") : null;
+  const hasIntent = ["partnership", "investment", "ir"].includes(intent);
+  const title = hasIntent ? t(`contact.${intent}Title`) : t("contact.mainTitle");
+  const description = intent === "ir" || intent === "partnership"
+    ? t(`contact.${intent}Description`)
+    : t("contact.description");
+  const prefill = hasIntent ? t(`contact.prefill.${intent}`) : "";
   const lastPrefill = useRef("");
 
   // Follows the language too, but never touches a message the visitor has edited.
@@ -70,37 +74,27 @@ const Contact = () => {
   };
 
   const details = [
-    {
-      label: t("footer.tel"),
-      value: (
-        <a
-          href={`tel:${t("footer.telNo").replace(/[^+\d]/g, "")}`}
-          className="text-3xl font-bold text-bronze-400 transition-colors hover:text-bronze-300"
-        >
-          {t("footer.telNo")}
-        </a>
-      ),
-    },
     { label: t("footer.fax"), value: t("footer.faxNo") },
     { label: t("contact.addressLabel"), value: t("footer.addressDetail") },
   ];
 
   return (
     <section id="contact" className="min-h-dvh bg-midnight-950 px-4 pb-20 pt-28 text-silver-100 sm:px-6 md:pb-28 lg:px-8">
-      <div className="section-container grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div className="section-container grid gap-7 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12">
         <div className="lg:col-span-5">
-          <SectionHeader as="h1" title={t("contact.mainTitle")} description={t("contact.description")} />
-          <dl className="mt-10 space-y-6">
-            {details.map(({ label, value }) => (
-              <div key={label}>
-                <dt className="text-sm text-silver-400">{label}</dt>
-                <dd className="mt-1 max-w-[26rem] text-pretty break-keep text-lg leading-relaxed">{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <SectionHeader as="h1" title={title} description={description} />
+          <div className="mt-4 flex items-center gap-3 lg:mt-10 lg:block">
+            <span className="text-sm text-silver-400">{t("footer.tel")}</span>
+            <a
+              href={`tel:${t("footer.telNo").replace(/[^+\d]/g, "")}`}
+              className="inline-flex min-h-11 items-center text-xl font-bold text-bronze-400 transition-colors hover:text-bronze-300 lg:text-3xl"
+            >
+              {t("footer.telNo")}
+            </a>
+          </div>
         </div>
 
-        <form ref={formRef} onSubmit={handleSubmit} className="card-surface flex flex-col gap-6 p-6 sm:p-10 lg:col-span-7">
+        <form ref={formRef} onSubmit={handleSubmit} className="card-surface flex flex-col gap-5 p-5 sm:gap-6 sm:p-10 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
           {/* Honeypot field — hidden from humans, catches spam bots */}
           <input
             type="text"
@@ -189,6 +183,14 @@ const Contact = () => {
             )}
           </button>
         </form>
+        <dl className="space-y-6 lg:col-span-5 lg:row-start-2">
+          {details.map(({ label, value }) => (
+            <div key={label}>
+              <dt className="text-sm text-silver-400">{label}</dt>
+              <dd className="mt-1 max-w-[26rem] text-pretty break-keep text-lg leading-relaxed">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
       <ToastContainer position="bottom-right" autoClose={5000} hideProgressBar={false} newestOnTop={false} closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover theme="dark" toastClassName="bg-midnight-700 text-silver-100 font-sans" />
     </section>

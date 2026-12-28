@@ -30,7 +30,7 @@ const Seo = ({ page, lang }) => {
       ))}
       <link rel="alternate" hrefLang="x-default" href={SITE_URL + pagePath(DEFAULT_LANGUAGE, page)} />
       <meta property="og:type" content="website" />
-      <meta property="og:site_name" content="Kim&Co" />
+      <meta property="og:site_name" content="Kim & Co" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />

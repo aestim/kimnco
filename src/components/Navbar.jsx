@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { preload } from "react-dom";
 import { Link } from "react-router-dom";
 import clsx from "clsx";
 import LanguageToggle from "./LanguageToggle";
@@ -12,6 +13,9 @@ const NavBar = ({ lang, page }) => {
   const [isAtTop, setIsAtTop] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isHome = page === "home";
+
+  // Every page shows the company name in this font on its first screen.
+  preload("/fonts/Anton-Regular-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
 
   // Hide the bar while scrolling down, bring it back when scrolling up.
   useEffect(() => {
@@ -90,13 +94,23 @@ const NavBar = ({ lang, page }) => {
             }
           )}
         >
-          <div className="flex size-full items-center justify-between px-4 sm:px-6">
+          <div className="section-container flex size-full items-center justify-between px-4 sm:px-6 xl:px-0">
             <Link
               to={`/${lang}`}
-              className="flex shrink-0 items-center"
+              className="flex shrink-0 items-center gap-3"
               onClick={handleLogoClick}
             >
               <img src="/img/logo-small.webp" alt="Kim & Co" width="144" height="105" className="w-10" />
+              {/* Hidden while the home page shows the same words in large letters. */}
+              <span
+                aria-hidden="true"
+                className={clsx(
+                  "font-display text-xl font-bold uppercase leading-none text-white transition-opacity duration-300 [word-spacing:-0.05em]",
+                  isHome && isAtTop && !isMobileMenuOpen && "opacity-0"
+                )}
+              >
+                Kim &amp; Co
+              </span>
             </Link>
 
             <div className="hidden h-full items-center gap-6 lg:flex">
@@ -119,7 +133,7 @@ const NavBar = ({ lang, page }) => {
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="z-50 p-2 text-gray-200 transition-colors hover:text-white"
+                className="z-50 p-2 text-silver-200 transition-colors hover:text-white"
                 aria-label={t("a11y.menu")}
                 aria-expanded={isMobileMenuOpen}
                 aria-controls="mobile-menu"
@@ -139,28 +153,31 @@ const NavBar = ({ lang, page }) => {
         id="mobile-menu"
         aria-label={t("a11y.menu")}
         className={clsx(
-          "fixed inset-0 z-40 bg-midnight-950/95 backdrop-blur-md transition-opacity duration-300 lg:hidden",
+          "fixed inset-0 z-40 bg-midnight-950/95 pt-20 backdrop-blur-md transition-opacity duration-300 sm:pt-24 lg:hidden",
           {
             "visible opacity-100": isMobileMenuOpen,
             "invisible opacity-0": !isMobileMenuOpen,
           }
         )}
       >
-        <div className="flex h-full flex-col items-center justify-center pt-16">
-          <div className="flex flex-col items-center gap-6 text-center">
-            {navItems.map((item) => (
-              <Link
-                key={item.id}
-                to={getNavHref(item)}
-                onClick={(e) => handleNavClick(item, e)}
-                className="text-2xl font-semibold text-gray-200 transition-colors hover:text-white"
-              >
-                {item.text}
-              </Link>
-            ))}
-          </div>
-          <div className="mt-12">
-            <LanguageToggle lang={lang} page={page} onSelect={() => setIsMobileMenuOpen(false)} />
+        {/* A phone held sideways gets the links in rows. If they still don't fit, they scroll below the bar. */}
+        <div className="h-full overflow-y-auto overscroll-contain">
+          <div className="flex min-h-full flex-col items-center justify-center px-6 py-4">
+            <div className="flex flex-col items-center gap-6 text-center [@media(max-height:480px)]:flex-row [@media(max-height:480px)]:flex-wrap [@media(max-height:480px)]:justify-center [@media(max-height:480px)]:gap-x-10">
+              {navItems.map((item) => (
+                <Link
+                  key={item.id}
+                  to={getNavHref(item)}
+                  onClick={(e) => handleNavClick(item, e)}
+                  className="text-2xl font-semibold text-silver-200 transition-colors hover:text-white"
+                >
+                  {item.text}
+                </Link>
+              ))}
+            </div>
+            <div className="mt-12 [@media(max-height:480px)]:mt-8">
+              <LanguageToggle lang={lang} page={page} onSelect={() => setIsMobileMenuOpen(false)} />
+            </div>
           </div>
         </div>
       </nav>

@@ -3,13 +3,13 @@ import { Component } from "react";
 const COPY = {
   ko: {
     heading: "페이지를 불러오지 못했습니다",
-    body: "일시적인 문제일 수 있습니다. 새로고침해 주세요.",
+    body: "잠시 후 페이지를 새로고침해 주세요.",
     cta: "새로고침",
   },
   en: {
-    heading: "This page failed to load",
-    body: "This may be temporary. Please reload the page.",
-    cta: "Reload",
+    heading: "We couldn’t load this page",
+    body: "Wait a moment, then reload the page.",
+    cta: "Reload Page",
   },
 };
 
@@ -48,7 +48,7 @@ class ErrorBoundary extends Component {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="mt-10 inline-flex items-center justify-center rounded-full bg-bronze-500 px-10 py-4 text-sm font-bold uppercase tracking-wider text-midnight-950 transition-colors hover:bg-bronze-400"
+          className="button-gold mt-10"
         >
           {copy.cta}
         </button>

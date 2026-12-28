@@ -62,7 +62,7 @@ The app will be available at:
 | ----------------- | ------------------------------------------------------------------------ |
 | `npm run dev`     | Start the Vite dev server                                                |
 | `npm run build`   | Build to `dist/`, then write every page as HTML (`scripts/prerender.mjs`) |
-| `npm test`        | Check texts, project data and the pages in `dist/` (run the build first) |
+| `npm test`        | Check texts, project data, the pages in `dist/` and how they behave in Chrome (run the build first; needs Google Chrome) |
 | `npm run lint`    | Run ESLint                                                               |
 | `npm run preview` | Preview the production build locally                                     |
 

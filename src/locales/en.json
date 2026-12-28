@@ -7,122 +7,90 @@
   },
   "hero": {
     "eyebrow": "Since 1992",
-    "tagline": "Developing Spaces<br />Defining Futures",
-    "description": "From residential to commercial development, we deliver high-value projects backed by over 30 years of expertise and a proven track record.",
-    "ctaPartnership": "Partnership Inquiry",
+    "tagline": "Who will live and work here?<br />That’s the first question we ask.",
+    "ctaPartnership": "Partner with Us",
     "ctaIR": "Request IR Materials",
     "stats": [
       {
         "value": "₩1T+",
-        "label": "Cumulative Investment",
+        "label": "Total Project Costs",
         "sub": "Since 1992"
       },
       {
-        "value": "30+",
-        "label": "Years of Experience",
+        "value": "30+ years",
+        "label": "Experience",
         "sub": "Real Estate Development"
       },
       {
         "value": "11",
         "label": "Completed Projects",
-        "sub": "Nationwide"
+        "sub": "Greater Seoul & South Chungcheong"
       },
       {
         "value": "6,400+",
-        "label": "Units Developed",
-        "sub": "Residential & Officetel"
+        "label": "Units Delivered",
+        "sub": "Apartments & Officetels"
       }
     ]
   },
   "intro": {
     "eyebrow": "About Us",
-    "title": "Real Estate Development Built on Trust",
-    "description": "We identify land with strong future value, create exceptional residential spaces, and build lasting trust with every client.",
-    "values": [
-      {
-        "title": "Land Discovery",
-        "text": "We identify high-potential locations and lay the foundation for sustainable development."
-      },
-      {
-        "title": "Space Creation",
-        "text": "We enhance quality of life through residential and commercial developments."
-      },
-      {
-        "title": "Trusted Management",
-        "text": "Transparent operations and a proven track record earn the confidence of partners and clients."
-      }
-    ]
+    "title": "Great Cities Begin with Great Homes"
   },
   "business": {
-    "eyebrow": "Business",
-    "title": "Business Areas",
-    "description": "A comprehensive real estate company spanning residential construction, urban development, and consulting.",
+    "title": "What We Do",
+    "description": "We guide each project from site selection and planning through to sales.",
     "cta": "View Projects",
     "areas": {
       "living": {
-        "label": "Residential",
-        "title": "Living",
-        "text": "We create residential spaces where dreams become reality and everyday life is enriched."
+        "title": "Residential",
+        "text": "We plan residential communities that combine the comforts of home with easy access to everyday essentials."
       },
       "commercial": {
-        "label": "Commercial",
         "title": "Commercial",
-        "text": "We create new value through efficient work environments and revitalized commercial districts."
+        "text": "We develop retail and office space around the needs of local businesses and their customers."
       },
       "consulting": {
-        "label": "Consulting",
-        "title": "Consulting",
-        "text": "We help you identify high-potential land and turn it into successful developments."
+        "title": "Real Estate Consulting",
+        "text": "We help clients choose a site and recommend ways to make the most of its location."
       }
     }
   },
   "portfolioPreview": {
-    "eyebrow": "Projects",
     "title": "Featured Projects",
-    "description": "Key project performance metrics including investment scale, size, and returns.",
-    "cta": "View Full Portfolio",
-    "completionYear": "Completed",
-    "scale": "Scale",
-    "statusCompleted": "Completed",
-    "statusInProgress": "In Progress",
+    "cta": "View All Projects",
     "metrics": {
-      "saleRate": "Sale Rate",
-      "occupancyRate": "Occupancy",
-      "returnRate": "Return"
-    }
+      "saleRate": "{{rate}} sold",
+      "occupancyRate": "{{rate}} leased",
+      "returnRate": "{{rate}} return"
+    },
+    "built": "Completed in {{year}}"
   },
   "chairman": {
     "subtitle": "Leadership",
     "title": "Chairman's Profile",
-    "description": "Leading Kim & Co with industry-recognized achievements and a commitment to excellence.",
-    "message": "Since founding the company in 1992, he has devoted more than three decades to real estate development, serving as a director of the Korea Housing Builders Association and earning honors including a ministerial commendation and exemplary-taxpayer recognition. Kim & Co continues to earn the trust of partners and investors through transparent operations and proven results.",
+    "description": "Career highlights and honors for Chairman Kyuchul Kim.",
+    "message": "For more than 30 years, homes have been at the heart of our work, from Sinbanpo Cheonggu Apartments in Seoul to Daelim e-City in Incheon. Today, we bring homes, shops and workplaces together to shape city life.",
     "name": "Kyuchul Kim",
     "role": "Chairman, Kim & Co., Ltd.",
     "achievements": [
       "Director, Korea Housing Builders Association (2019–2025)",
-      "Selected as Exemplary Taxpayer by the National Tax Service",
-      "Commendation for Housing Welfare from the Gyeonggi Provincial Office",
-      "Government Award from the Minister of Land, Infrastructure and Transport for Contributions to Housing Industry Development"
+      "Recognized as an exemplary taxpayer by the National Tax Service",
+      "Commendation from the Governor of Gyeonggi Province for improving housing welfare",
+      "Government award from the Minister of Land, Infrastructure and Transport for contributions to the housing industry"
     ]
   },
   "partners": {
-    "eyebrow": "Partners",
-    "title": "Our Partners",
-    "subtitle": "Growing together with trusted partners"
+    "title": "Our Partners"
   },
   "nav": [
     {
-      "text": "About",
+      "text": "About Us",
       "id": "intro",
       "type": "anchor"
     },
     {
-      "text": "Projects",
-      "id": "projects",
-      "type": "anchor"
-    },
-    {
-      "text": "Business",
+      "text": "What We Do",
       "id": "business",
       "type": "anchor"
     },
@@ -132,7 +100,7 @@
       "type": "anchor"
     },
     {
-      "text": "Portfolio",
+      "text": "Projects",
       "id": "portfolio",
       "type": "route"
     },
@@ -143,57 +111,55 @@
     }
   ],
   "portfolio": {
-    "title": "Our Portfolio",
+    "title": "Projects",
     "all": "All",
-    "living": "Living",
+    "living": "Apartments",
     "commercial": "Commercial",
-    "officetel": "Officetel",
+    "officetel": "Officetels",
     "statusInProgress": "In Progress",
     "statusCompleted": "Completed",
-    "scale": "Scale",
+    "scale": "Size",
     "floors": "Floors",
     "usage": "Use",
-    "completion": "Built",
-    "unitCases": "",
-    "unitItems": "",
+    "completion": "Year Completed",
     "viewOnKakaoMap": "View on Kakao Map",
-    "mapLoading": "Loading map…",
-    "mapUnavailable": "Map unavailable"
+    "mapLoading": "Loading the map…",
+    "mapUnavailable": "The map couldn’t load. Select a project from the list to see its details.",
+    "list": "List",
+    "map": "Map"
   },
   "timeline": {
-    "mainTitle": "History",
-    "subtitle": "Our Heritage",
-    "briefDescription": "Key milestones in Kim & Co's journey since 1992.",
+    "mainTitle": "Our History",
     "highlights": [
       {
         "year": "1992",
         "title": "Woongbo Development Co., Ltd. established",
-        "detail": "Housing construction"
+        "detail": "Residential development begins"
       },
       {
         "year": "2003",
         "title": "Kim & Co., Ltd. established",
-        "detail": "Housing construction"
+        "detail": "Residential construction"
       },
       {
         "year": "2017",
-        "title": "Merger of 4 affiliates",
+        "title": "Merger of four affiliates",
         "detail": "Management, landscaping, I&D, South Pacific"
       },
       {
         "year": "2019",
         "title": "Kim & Co. Holdings established",
-        "detail": "Real estate development & sales"
+        "detail": "Real estate development and sales"
       },
       {
         "year": "2022",
         "title": "K&K Co., Ltd. established",
-        "detail": "Residential development & supply"
+        "detail": "Residential development"
       },
       {
         "year": "2024",
         "title": "K-Tower Geomdan established",
-        "detail": "Incheon Geomdan new city development"
+        "detail": "Development in Geomdan New Town, Incheon"
       }
     ],
     "decades": {
@@ -302,14 +268,14 @@
     }
   },
   "cta": {
-    "title": "Partner with a Proven Developer",
-    "button": "Contact"
+    "title": "Looking for a Development Partner?",
+    "button": "Contact Us"
   },
   "footer": {
     "quickLinks": "Quick Links",
     "links": [
       {
-        "text": "Contact",
+        "text": "Contact Us",
         "id": "contact"
       },
       {
@@ -317,90 +283,91 @@
         "id": "privacyPolicy"
       },
       {
-        "text": "No Email Collection",
+        "text": "No Email Harvesting",
         "id": "noEmail"
       }
     ],
     "companyNameShort": "Kim & Co., Ltd.",
-    "contact": "Contact",
+    "contact": "Contact Us",
     "privacyPolicy": "Privacy Policy",
-    "noEmail": "No Email Collection",
+    "noEmail": "No Email Harvesting",
     "owner": "CEO",
     "ownerName": "Kyuchul Kim",
-    "tel": "TEL",
+    "tel": "Phone",
     "telNo": "+82-31-714-5567",
-    "fax": "FAX",
+    "fax": "Fax",
     "faxNo": "+82-31-713-1121",
     "addressDetail": "Kim & Co Cityheim 2, #401, 46 Daehak-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Republic of Korea",
-    "businessNumber": "Business registration number"
+    "businessNumber": "Business registration no."
   },
   "contact": {
-    "mainTitle": "Get in Touch",
-    "description": "For professional inquiries or collaboration, please feel free to reach out.",
-    "nameLabel": "Your Name",
+    "mainTitle": "Contact Us",
+    "description": "Tell us about a site or project, propose a partnership, or ask about investing or buying a property. You can also request our company profile or investor materials.",
+    "addressLabel": "Address",
+    "nameLabel": "Name",
     "namePlaceholder": "Your full name",
-    "emailLabel": "Your Email",
+    "emailLabel": "Email address",
     "emailPlaceholder": "Your email address",
-    "messageLabel": "Your Message",
-    "messagePlaceholder": "Briefly describe your inquiry",
-    "sending": "Sending...",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Tell us about your project or ask a question.",
+    "sending": "Sending…",
     "sendMessage": "Send Message",
-    "successMessage": "Message sent successfully!",
-    "errorMessage": "Failed to send message. Please try again later.",
+    "successMessage": "Your message has been sent.",
+    "errorMessage": "We couldn’t send your message. Please try again in a moment.",
     "prefill": {
-      "partnership": "[Partnership Inquiry] I am interested in business partnership and collaboration.",
-      "investment": "[Investment Inquiry] I am interested in investment and joint ventures.",
-      "ir": "[IR Request] I would like to request company and IR materials."
+      "partnership": "[Partnership inquiry] I’d like to discuss a potential development partnership.",
+      "investment": "[Investment inquiry] I’d like to discuss investment opportunities and joint ventures.",
+      "ir": "[Investor materials] Please send me your company profile and investor materials."
     },
-    "privacyNotice": "We collect your name, email address and message to answer your inquiry, and keep them for one year after it is resolved. What you enter is sent to EmailJS servers in the United States for email delivery. If you prefer not to use this form, please call us.",
-    "privacyNoticeLink": "Read our privacy policy"
+    "privacyNotice": "We collect your name, email address and message to respond to your inquiry. We keep these details for one year after we resolve your inquiry. We send your information to EmailJS servers in the United States to deliver your message. If you prefer to avoid this transfer, please call us instead.",
+    "privacyNoticeLink": "Read our Privacy Policy"
   },
   "privacy": {
     "title": "Privacy Policy",
-    "intro_p1": "Kim & Co., Ltd. (the 'Company') complies with the Personal Information Protection Act of Korea and other applicable laws, and establishes and discloses this privacy policy to protect users' personal information.",
+    "intro_p1": "At Kim & Co., Ltd., we protect your personal information in accordance with Korea’s Personal Information Protection Act and other applicable laws. This policy explains how we handle your information.",
     "contents_title": "Contents",
     "sections": [
       {
-        "title": "1. Information We Collect and How",
+        "title": "1. What We Collect and How",
         "body": [
-          "The Company collects the following information through the contact form on this website."
+          "We collect the following information when you submit our contact form."
         ],
         "list": [
-          "Required: name, email address, and the content of your inquiry",
-          "If you voluntarily include additional personal information (such as a phone number) in your message, it will be collected as part of your inquiry."
+          "Required information includes your name, email address and message.",
+          "If you include other personal information in your message, such as a phone number, we may collect it as part of your inquiry."
         ],
         "body2": [
-          "The Company does not operate user accounts. Section 9 describes the information collected automatically through cookies and similar tools while you use this website. Your language preference is stored only in your browser and is not transmitted to the Company."
+          "This website does not offer user accounts. Section 9 explains what we collect automatically through cookies and similar tools. Your browser stores your language preference locally and does not send it to us."
         ]
       },
       {
-        "title": "2. Purpose of Collection and Use",
+        "title": "2. How We Use Your Information",
         "body": [
-          "Information collected through the contact form is used solely to receive and respond to inquiries, including those regarding partnerships, investment, and sales.",
-          "Usage data collected automatically is used to analyze visits to this website."
+          "We use the information you provide through the contact form only to receive and respond to inquiries, including questions about partnerships, investment and property sales.",
+          "We use the data collected automatically to analyze visits to this website."
         ]
       },
       {
-        "title": "3. Retention Period",
+        "title": "3. How Long We Keep Your Information",
         "body": [
-          "Information collected through the contact form is retained for one year after the inquiry is resolved and then deleted without delay, unless a longer retention period is required by applicable law.",
-          "Usage data collected automatically is retained for up to 14 months and then deleted automatically."
+          "We keep information submitted through the contact form for one year after we resolve your inquiry. We then delete it without delay, unless the law requires us to keep it longer.",
+          "We keep automatically collected usage data for up to 14 months. It is then deleted automatically."
         ]
       },
       {
-        "title": "4. Provision to Third Parties",
+        "title": "4. Sharing Information with Third Parties",
         "body": [
-          "The Company does not provide personal information to third parties, except in the following cases:"
+          "We share personal information with third parties only in the following circumstances."
         ],
         "list": [
-          "When the user has given prior consent",
-          "When requested by investigative or government agencies through lawful procedures"
+          "You have given us your consent in advance.",
+          "An investigative or government agency requests the information under applicable law and follows the required procedures."
         ]
       },
       {
-        "title": "5. Outsourcing and Overseas Transfer",
+        "title": "5. Service Providers and International Transfers",
         "body": [
-          "The Company outsources the following tasks to handle inquiries and operate this website. For EmailJS, Google and Cloudflare, personal information is transferred overseas. The legal basis for the transfer is Article 28-8(1)3 of the Personal Information Protection Act of Korea (outsourced processing or storage needed to conclude and perform a contract)."
+          "We use the service providers listed below to handle inquiries and run this website. Our use of EmailJS, Google and Cloudflare involves transferring personal information outside Korea. The legal basis for these transfers is Article 28-8(1)3 of Korea’s Personal Information Protection Act (outsourced processing or storage necessary to enter into and perform a contract)."
         ],
         "recipients": [
           {
@@ -411,15 +378,15 @@
                 "support@emailjs.com"
               ],
               [
-                "Task",
-                "Inquiry email delivery"
+                "Service",
+                "Delivery of contact form messages by email"
               ],
               [
                 "Information",
                 "Name, email address, message, IP address"
               ],
               [
-                "Country",
+                "Destination",
                 "United States (server location)"
               ],
               [
@@ -427,12 +394,12 @@
                 "Sent over the network when you submit the contact form"
               ],
               [
-                "Retention",
+                "Retention period",
                 "Up to 30 days"
               ],
               [
-                "How to refuse",
-                "Nothing is transferred unless you submit the form. You can also contact us by phone."
+                "How to opt out",
+                "If you do not submit the form, we do not send your information to EmailJS. You can call us instead."
               ]
             ]
           },
@@ -444,7 +411,7 @@
                 "mskoreaprivacy@microsoft.com (Microsoft Korea, domestic representative)"
               ],
               [
-                "Task",
+                "Service",
                 "Company email service (Microsoft 365)"
               ],
               [
@@ -456,7 +423,7 @@
                 "Republic of Korea"
               ],
               [
-                "Retention",
+                "Retention period",
                 "One year after the inquiry is resolved"
               ]
             ]
@@ -469,15 +436,15 @@
                 "googlekrsupport@google.com"
               ],
               [
-                "Task",
-                "Website visit statistics (Google Analytics)"
+                "Service",
+                "Website traffic analysis (Google Analytics)"
               ],
               [
                 "Information",
                 "Cookie identifier, IP address, pages visited and time of visit, referral source, browser and device information"
               ],
               [
-                "Country",
+                "Destination",
                 "United States and other countries with Google data centers"
               ],
               [
@@ -485,12 +452,12 @@
                 "Sent over the network while you use this website"
               ],
               [
-                "Retention",
+                "Retention period",
                 "Up to 14 months"
               ],
               [
-                "How to refuse",
-                "Follow the steps in Section 9. Refusing does not limit your use of this website."
+                "How to opt out",
+                "Follow the steps in Section 9. You can still use the entire website if you opt out."
               ]
             ]
           },
@@ -502,7 +469,7 @@
                 "dpo@cloudflare.com"
               ],
               [
-                "Task",
+                "Service",
                 "Website hosting and security"
               ],
               [
@@ -510,7 +477,7 @@
                 "IP address, time of access, requested page, browser and device information"
               ],
               [
-                "Country",
+                "Destination",
                 "United States, European Economic Area (EEA) and others"
               ],
               [
@@ -518,72 +485,72 @@
                 "Sent over the network when you access this website"
               ],
               [
-                "Retention",
+                "Retention period",
                 "As long as needed for hosting and security (see Cloudflare's privacy policy)"
               ],
               [
-                "How to refuse",
-                "This transfer is needed to provide the website, so the website cannot be used without it. You can contact us by phone instead."
+                "How to opt out",
+                "This transfer is necessary to operate the website. If you opt out, you cannot use the website. You can call us instead."
               ]
             ]
           }
         ]
       },
       {
-        "title": "6. Destruction of Personal Information",
+        "title": "6. How We Destroy Personal Information",
         "body": [
-          "Personal information is destroyed without delay once the purpose of collection has been fulfilled. Electronic files are deleted using methods that prevent recovery, and paper documents are shredded or incinerated."
+          "We destroy personal information without delay once it has served the purpose for which we collected it. We permanently delete electronic files so they cannot be recovered. We shred or incinerate paper documents."
         ]
       },
       {
-        "title": "7. Your Rights",
+        "title": "7. Your Rights and How to Exercise Them",
         "body": [
-          "You may request access to, correction or deletion of, or suspension of processing of your personal information at any time by contacting the privacy officer below in writing, by phone, or by email."
+          "You may ask us at any time to give you access to your personal information, correct or delete it, or stop processing it. Contact the privacy officer listed in Section 10 by letter, phone or email. We will act on your request without delay."
         ]
       },
       {
-        "title": "8. Security Measures",
+        "title": "8. How We Protect Your Information",
         "body": [
-          "The Company limits access to personal information to the minimum necessary personnel and applies safeguards such as encryption in transit (HTTPS)."
+          "We limit access to personal information to staff who need it for their work. Our safeguards include encrypting data in transit using HTTPS."
         ]
       },
       {
-        "title": "9. Cookies and Other Automatic Collection Tools",
+        "title": "9. Cookies and How to Opt Out",
         "body": [
-          "The Company uses Google Analytics to analyze visits to this website. When you access the website, cookies are stored in your browser and usage data is collected automatically."
+          "We use Google Analytics to understand how visitors use this website. When you visit, your browser stores cookies and usage data is collected automatically."
         ],
         "list": [
           "Cookies stored: _ga and cookies beginning with _ga_ (kept for up to 2 years)",
           "Information collected: cookie identifier, IP address, pages visited and time of visit, referral source, browser and device information"
         ],
         "body2_html": [
-          "If you do not want cookies to be stored, you can block or delete them in your browser settings. On a computer, you can also refuse the collection of usage data by installing the <a href='https://tools.google.com/dlpage/gaoptout?hl=en' target='_blank' rel='noopener noreferrer' class='text-blue-400 hover:underline'>Google Analytics opt-out browser add-on</a>. Refusing does not limit your use of this website."
+          "You can block or delete cookies in your browser settings. On a computer, you can also opt out of usage data collection by installing the <a href='https://tools.google.com/dlpage/gaoptout?hl=en' target='_blank' rel='noopener noreferrer' class='text-bronze-400 underline underline-offset-2 hover:text-bronze-300'>Google Analytics opt-out browser add-on</a>. You can still use the entire website if you opt out."
         ]
       }
     ],
     "officer": {
-      "title": "10. Privacy Officer",
-      "p1": "The Company has designated the following privacy officer and staff to oversee personal information processing and handle related inquiries and complaints.",
+      "title": "10. Privacy Contacts",
+      "p1": "Our privacy officer and designated staff oversee how we handle personal information and respond to your questions and complaints.",
       "rows": [
         "Chief Privacy Officer: Kyuchul Kim (CEO)",
         "Privacy Staff: Minsung Kim",
         "Tel: +82-31-714-5567"
       ],
-      "email_html": "Email: <a href='mailto:master@kimnco.co.kr' class='text-blue-400 hover:underline'>master@kimnco.co.kr</a>"
+      "email_html": "Email: <a href='mailto:master@kimnco.co.kr' class='text-bronze-400 underline underline-offset-2 hover:text-bronze-300'>master@kimnco.co.kr</a>"
     },
     "remedies": {
-      "title": "11. Remedies for Infringement",
-      "p1": "If you need to report or consult on a personal information infringement, you may contact the following Korean authorities.",
+      "title": "11. Reporting a Privacy Violation",
+      "p1": "To report a privacy violation or seek advice, contact one of the following organizations in Korea.",
       "orgs_html": [
-        "Personal Information Dispute Mediation Committee (<a href='https://www.kopico.go.kr' target='_blank' rel='noopener noreferrer' class='text-blue-400 hover:underline'>www.kopico.go.kr</a> / +82-1833-6972)",
-        "KISA Privacy Infringement Report Center (<a href='https://privacy.kisa.or.kr' target='_blank' rel='noopener noreferrer' class='text-blue-400 hover:underline'>privacy.kisa.or.kr</a> / 118 in Korea)",
-        "Supreme Prosecutors' Office (<a href='https://www.spo.go.kr' target='_blank' rel='noopener noreferrer' class='text-blue-400 hover:underline'>www.spo.go.kr</a> / 1301)",
-        "National Police Agency Cyber Bureau (<a href='https://ecrm.police.go.kr' target='_blank' rel='noopener noreferrer' class='text-blue-400 hover:underline'>ecrm.police.go.kr</a> / 182)"
+        "Personal Information Dispute Mediation Committee (<a href='https://www.kopico.go.kr' target='_blank' rel='noopener noreferrer' class='text-bronze-400 underline underline-offset-2 hover:text-bronze-300'>www.kopico.go.kr</a> / +82-1833-6972)",
+        "KISA Privacy Infringement Report Center (<a href='https://privacy.kisa.or.kr' target='_blank' rel='noopener noreferrer' class='text-bronze-400 underline underline-offset-2 hover:text-bronze-300'>privacy.kisa.or.kr</a> / 118 in Korea)",
+        "Supreme Prosecutors' Office (<a href='https://www.spo.go.kr' target='_blank' rel='noopener noreferrer' class='text-bronze-400 underline underline-offset-2 hover:text-bronze-300'>www.spo.go.kr</a> / 1301)",
+        "National Police Agency Cyber Bureau (<a href='https://ecrm.police.go.kr' target='_blank' rel='noopener noreferrer' class='text-bronze-400 underline underline-offset-2 hover:text-bronze-300'>ecrm.police.go.kr</a> / 182)"
       ]
     },
     "change": {
       "title": "12. Changes to This Policy",
-      "p1": "Any changes to this privacy policy will be announced on this website at least seven days before they take effect.",
+      "p1": "We will announce any changes to this policy on this website at least seven days before they take effect.",
       "effective": "Effective date: 11 January 2027 (previous policy effective 12 June 2026)",
       "changes_title": "Main changes",
       "changes": [
@@ -592,11 +559,11 @@
           "rows": [
             [
               "Before",
-              "Stated that none are used"
+              "The policy stated that the website did not use cookies or similar tools."
             ],
             [
               "After",
-              "Describes the purpose of Google Analytics cookies, the information collected and how to refuse"
+              "The policy explains why we use Google Analytics cookies, what information we collect and how to opt out."
             ]
           ]
         },
@@ -605,11 +572,11 @@
           "rows": [
             [
               "Before",
-              "Covered only information from the contact form"
+              "The policy covered only information submitted through the contact form."
             ],
             [
               "After",
-              "Adds usage data collected automatically"
+              "The policy also covers automatically collected usage data."
             ]
           ]
         },
@@ -618,11 +585,11 @@
           "rows": [
             [
               "Before",
-              "Listed only the tasks of EmailJS Inc. (USA) and Cloudflare, Inc. (USA)"
+              "The policy listed only the services provided by EmailJS Inc. (USA) and Cloudflare, Inc. (USA)."
             ],
             [
               "After",
-              "Adds Microsoft and Google, and gives each company's contact, information handled and retention period, and how to refuse overseas transfers. Corrects the EmailJS company name to EmailJS Pte. Ltd. (Singapore)"
+              "The policy adds Microsoft and Google. It lists each provider’s contact details, the information it handles, how long it keeps the information and how to opt out of international transfers. It also corrects the name of EmailJS to EmailJS Pte. Ltd. (Singapore)."
             ]
           ]
         }
@@ -630,28 +597,28 @@
     }
   },
   "noemail": {
-    "title": "No Email Collection",
-    "tabTitle": "No Email Collection",
-    "p1": "We refuse the unauthorized collection of email addresses posted on this website by means of email-harvesting programs or any other technical devices. Violations are subject to criminal penalties under the Act on Promotion of Information and Communications Network Utilization and Information Protection of Korea.",
+    "title": "No Email Harvesting",
+    "tabTitle": "No Email Harvesting",
+    "p1": "Kim & Co prohibits the unauthorized collection of email addresses posted on this website using automated programs or other technical tools. Violations may result in criminal penalties under Korea’s Act on Promotion of Information and Communications Network Utilization and Information Protection.",
     "p2": "Posted: 26 June 2024",
     "postedDate": "Posted"
   },
   "seo": {
     "home": {
-      "title": "Kim&Co | Real Estate Investment & Development",
-      "description": "Kim&Co has led integrated real estate investment and development since 1992. Explore our portfolio of residential and commercial projects."
+      "title": "Kim & Co | Real Estate Development in South Korea",
+      "description": "Explore Kim & Co’s residential and commercial projects and see how our business has grown since we began developing homes in 1992."
     },
     "portfolio": {
-      "title": "Portfolio | Kim&Co Development Projects",
-      "description": "Browse Kim&Co's residential, commercial and officetel development projects on an interactive map."
+      "title": "Current and Completed Projects | Kim & Co",
+      "description": "Browse Kim & Co’s apartments, officetels and commercial developments in South Korea. Explore locations on the map and see the size and status of each project."
     },
     "contact": {
-      "title": "Contact | Kim&Co",
-      "description": "Get in touch with Kim&Co for partnerships, investor relations and sales inquiries."
+      "title": "Contact Kim & Co | Development and Investment Inquiries",
+      "description": "Contact Kim & Co about land development, partnerships, investment or property sales. Request our company profile or investor materials."
     },
     "legal": {
-      "title": "Legal Notice | Kim&Co",
-      "description": "Privacy policy and legal notices for the Kim&Co website."
+      "title": "Privacy Policy and Legal Notices | Kim & Co",
+      "description": "Learn how Kim & Co collects, uses, stores and transfers personal information. Read our policy on email address harvesting."
     }
   }
 }

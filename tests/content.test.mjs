@@ -45,6 +45,8 @@ test("every text the components ask for exists", () => {
 
 test("every project is complete in both languages", () => {
   assert.equal(new Set(properties.map(({ id }) => id)).size, properties.length, "ids must be unique");
+  const images = properties.map(({ image }) => image).filter(Boolean);
+  assert.equal(new Set(images).size, images.length, "two projects share a photo");
 
   for (const property of properties) {
     const label = `project ${property.id}`;
@@ -62,7 +64,8 @@ test("every project is complete in both languages", () => {
       const category = property.filterTag ?? property.type;
       assert.ok(texts[lang].portfolio[category], `${label}: no ${lang} name for "${category}"`);
     }
-    if (property.hasImage !== false) {
+    assert.ok(property.image !== undefined, `${label}: image (null if there is no photo)`);
+    if (property.image) {
       assert.ok(existsSync(new URL(`public${property.image}`, root)), `${label}: ${property.image} is missing`);
     }
   }

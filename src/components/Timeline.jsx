@@ -7,54 +7,28 @@ const Timeline = () => {
   const highlights = t("timeline.highlights", { returnObjects: true });
 
   return (
-    <section id="history" className="section-padding bg-midnight-950 text-silver-100">
+    <section id="history" className="section-padding bg-midnight-950">
       <div className="section-container">
         <ScrollReveal>
-          <SectionHeader
-            eyebrow={t("timeline.subtitle")}
-            title={t("timeline.mainTitle")}
-            description={t("timeline.briefDescription")}
-          />
+          <SectionHeader title={t("timeline.mainTitle")} />
         </ScrollReveal>
 
-        <div className="relative mx-auto max-w-3xl">
-          <div className="absolute inset-y-2 left-[7px] w-px bg-bronze-500/30 md:left-1/2 md:-translate-x-px" />
-
-          <div className="space-y-8">
-            {Array.isArray(highlights) &&
-              highlights.map((item, index) => (
-                <ScrollReveal key={index} delay={index * 60}>
-                  <div
-                    className={`relative flex items-start gap-6 md:gap-0 ${
-                      index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-                    }`}
-                  >
-                    <div className="hidden md:block md:w-1/2" />
-
-                    <div className="absolute left-0 z-10 size-4 rounded-full border-2 border-bronze-500 bg-midnight-950 md:left-1/2 md:-translate-x-2" />
-
-                    <div
-                      className={`ml-8 md:ml-0 md:w-1/2 ${
-                        index % 2 === 0 ? "md:pl-10" : "md:pr-10 md:text-right"
-                      }`}
-                    >
-                      <span className="text-2xl font-bold text-bronze-400">
-                        {item.year}
-                      </span>
-                      <h3 className="mt-1 break-keep text-lg font-bold text-white">
-                        {item.title}
-                      </h3>
-                      {item.detail && (
-                        <p className="mt-1 break-keep text-sm text-silver-400">
-                          {item.detail}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </ScrollReveal>
-              ))}
-          </div>
-        </div>
+        {/* The line runs down the page on phones and across it from tablets up. */}
+        <ScrollReveal className="mt-12 lg:mt-16">
+          <ol className="ml-1.5 space-y-8 border-l border-bronze-500/40 md:ml-0 md:grid md:grid-cols-3 md:gap-y-12 md:space-y-0 md:border-l-0 lg:grid-cols-6">
+            {highlights.map((item) => (
+              <li key={item.year} className="relative border-bronze-500/40 pl-7 md:border-t md:pl-0 md:pr-6 md:pt-7">
+                <span
+                  aria-hidden="true"
+                  className="absolute left-[-7px] top-2.5 size-[13px] rounded-full border-2 border-bronze-500 bg-midnight-950 md:left-0 md:top-[-7px]"
+                />
+                <p className="text-2xl font-bold text-bronze-400">{item.year}</p>
+                <h3 className="mt-1.5 break-keep font-bold leading-snug text-white">{item.title}</h3>
+                <p className="mt-1 break-keep text-sm text-silver-400">{item.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </ScrollReveal>
       </div>
     </section>
   );

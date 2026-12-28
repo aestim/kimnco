@@ -53,11 +53,11 @@ const Footer = ({ lang }) => {
             </div>
           </div>
 
-          <div className="flex flex-col items-end">
+          <div className="flex flex-col md:items-end">
             <p className="mb-4 text-sm font-bold uppercase tracking-wider text-silver-300">
               {t("footer.quickLinks")}
             </p>
-            <ul className="space-y-2 text-right">
+            <ul className="space-y-2 md:text-right">
               {footerItems.map((item) => (
                 <li key={item.id}>
                   <Link
@@ -73,7 +73,7 @@ const Footer = ({ lang }) => {
         </div>
 
         <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-silver-500">
-          <p>&copy; Kim &amp; Co {year} All rights reserved</p>
+          <p>&copy; {year} Kim &amp; Co. All rights reserved.</p>
         </div>
       </div>
     </footer>

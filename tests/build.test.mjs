@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { test } from "node:test";
+import { properties } from "../src/data/properties.js";
 import { DEFAULT_LANGUAGE, LANGUAGES, PAGES, SITE_URL, pagePath } from "../src/site.js";
 
 const dist = new URL("../dist/", import.meta.url);
@@ -52,6 +53,13 @@ for (const { lang, path, html } of notFoundPages) {
   });
 }
 
+test("the home page shows every project in progress", () => {
+  const inProgress = properties.filter(({ status }) => status === "inProgress");
+  for (const { lang, path, html } of pages.filter(({ page }) => page === "home")) {
+    for (const project of inProgress) assert.ok(html.includes(`>${project[lang].title}</h3>`), `${path}: ${project[lang].title}`);
+  }
+});
+
 test("English pages have no Korean apart from the language switch", () => {
   for (const { path, html } of [...pages, ...notFoundPages].filter(({ lang }) => lang === "en")) {
     const text = html
@@ -65,8 +73,12 @@ test("links, images and scripts lead somewhere", () => {
   const known = new Map(pages.map(({ path, html }) => [path, html]));
 
   for (const { path, html } of [...pages, ...notFoundPages]) {
-    const addresses = [...html.matchAll(/\b(?:href|src|poster|content)="([^"]+)"/g)]
-      .map((match) => match[1].replace(SITE_URL, "").replaceAll("&amp;", "&"))
+    // srcset="/img/a.webp 1920w, /img/b.webp 2880w" names several files.
+    const sizes = [...html.matchAll(/\bsrcset="([^"]+)"/gi)].flatMap((match) => match[1].split(",").map((image) => image.trim().split(" ")[0]));
+    const addresses = [...html.matchAll(/\b(?:href|src|content)="([^"]+)"/g)]
+      .map((match) => match[1])
+      .concat(sizes)
+      .map((address) => address.replace(SITE_URL, "").replaceAll("&amp;", "&"))
       .filter((address) => /^\/(?!\/)/.test(address));
     assert.ok(addresses.length > 10, `${path}: found almost no links, so this test needs an update`);
 

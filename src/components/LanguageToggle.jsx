@@ -41,7 +41,7 @@ const LanguageToggle = ({ lang, page, className, onSelect }) => {
               "rounded p-1 text-sm transition-colors duration-200 ease-in-out",
               code === lang
                 ? "font-semibold text-white"
-                : "font-medium text-silver-400 hover:text-white"
+                : "font-medium text-silver-300 hover:text-white"
             )}
           >
             {label}

@@ -40,7 +40,7 @@
   }
 }
 
-@layer utilities {
+@layer components {
   .section-padding {
     @apply py-20 md:py-28 px-4 sm:px-6 lg:px-8;
   }
@@ -49,35 +49,45 @@
     @apply max-w-6xl mx-auto;
   }
 
+  /* Titles. Anton has no Hangul: in Korean it would only change the digits and spaces. */
+  .heading {
+    @apply text-balance break-keep font-display text-3xl font-bold uppercase leading-tight md:text-5xl md:leading-[1.15];
+  }
+
+  .heading:lang(ko) {
+    @apply font-sans;
+  }
+
   .card-surface {
     @apply rounded-2xl border border-white/10 bg-white/[0.03] shadow-xl transition-colors duration-300 hover:border-bronze-500/25;
   }
-}
 
-/* Partner logos sliding sideways. LogoShowcase.jsx repeats the list, so moving by
-   half its width loops without a visible jump. */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
+  .button-gold {
+    @apply inline-flex items-center justify-center rounded-full border border-bronze-500 bg-bronze-500 px-10 py-4 text-sm font-bold uppercase tracking-wider text-midnight-950 transition-colors hover:border-bronze-400 hover:bg-bronze-400;
   }
-}
-.marquee {
-  overflow: hidden;
-  white-space: nowrap;
-}
-.marquee-box {
-  display: inline-flex;
-  align-items: center;
-  height: 100%;
-  gap: 50px;
-  padding: 0 20px;
-  animation: marquee 60s linear infinite;
-}
-.marquee:hover .marquee-box {
-  animation-play-state: paused;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-box {
-    animation: none;
+
+  .button-outline {
+    @apply inline-flex items-center justify-center rounded-full border border-white/30 px-10 py-4 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-white/60 hover:bg-white/10;
+  }
+
+  /* Over the photo on the first screen: dark behind the text, clear over the building. */
+  .hero-shade {
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.6) 55%, theme("colors.midnight.950") 96%);
+
+    @screen sm {
+      --side: linear-gradient(to right, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.68) 65%, rgb(0 0 0 / 0.28));
+      background:
+        linear-gradient(to bottom, rgb(5 5 5 / 0.75), rgb(5 5 5 / 0.6) 4.5rem, rgb(5 5 5 / 0) 16rem, rgb(5 5 5 / 0) 55%, theme("colors.midnight.950") 97%),
+        var(--side);
+    }
+
+    @screen lg {
+      --side: linear-gradient(to right, rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.66) 38%, rgb(0 0 0 / 0.12) 78%);
+    }
+  }
+
+  /* On a photo's corner: what it shows. */
+  .badge {
+    @apply absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-bronze-300 backdrop-blur-sm;
   }
 }

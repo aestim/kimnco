@@ -90,15 +90,16 @@ function LanguageLayout() {
 // --- 3. Main App Component ---
 function App() {
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden">
+    <div className="relative min-h-screen w-full overflow-x-clip">
       <Routes>
         <Route path="/" element={<RootRedirect />} />
         {/* All pages have the /:lang/ prefix */}
         <Route path="/:lang" element={<LanguageLayout />}>
           <Route index element={<HomePage />} />
-          <Route path="portfolio" element={<Portfolio />} />
-          <Route path="contact" element={<Contact />} />
-          <Route path="legal" element={<Legal />} />
+          {/* caseSensitive like the server, which answers /ko/Portfolio with the 404 page */}
+          <Route caseSensitive path="portfolio" element={<Portfolio />} />
+          <Route caseSensitive path="contact" element={<Contact />} />
+          <Route caseSensitive path="legal" element={<Legal />} />
           {/* Unknown paths show a 404 page */}
           <Route path="*" element={<NotFound />} />
         </Route>

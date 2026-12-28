@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import { MdOutlineDoNotDisturbAlt } from "react-icons/md";
 import { useHydrated } from "../useHydrated";
+import SectionHeader from "./SectionHeader";
 
 const TABS = [
   { id: 'privacy', labelKey: 'footer.privacyPolicy' },
@@ -14,10 +15,10 @@ const TABS = [
 // Enhanced helper component for rendering policy sections
 const PolicySection = ({ title, children }) => (
   <section className="mb-10 w-full">
-    <h2 className="mb-6 border-l-4 border-blue-500 pl-4 text-2xl font-semibold text-gray-100">
+    <h2 className="mb-6 border-l-4 border-bronze-500 pl-4 text-2xl font-semibold text-silver-100">
       {title}
     </h2>
-    <div className="space-y-4 pl-2 leading-relaxed text-gray-400">
+    <div className="space-y-4 pl-2 leading-relaxed text-silver-400">
       {children}
     </div>
   </section>
@@ -25,13 +26,13 @@ const PolicySection = ({ title, children }) => (
 
 // A named block of label/value rows, e.g. one overseas recipient
 const DetailBlock = ({ name, rows }) => (
-  <div className="rounded-md bg-gray-900/50 p-4">
-    <h3 className="mb-3 font-semibold text-gray-200">{name}</h3>
+  <div className="rounded-xl bg-white/[0.04] p-4">
+    <h3 className="mb-3 font-semibold text-silver-200">{name}</h3>
     <dl className="space-y-2 text-sm">
       {rows.map(([label, value]) => (
         <div key={label} className="sm:flex sm:gap-4">
-          <dt className="shrink-0 text-gray-400 sm:w-28">{label}</dt>
-          <dd className="min-w-0 break-keep text-gray-300">{value}</dd>
+          <dt className="shrink-0 text-silver-400 sm:w-28">{label}</dt>
+          <dd className="min-w-0 break-keep text-silver-300">{value}</dd>
         </div>
       ))}
     </dl>
@@ -57,9 +58,9 @@ const PrivacyContent = () => {
       <p className="mb-8">{t('privacy.intro_p1')}</p>
 
       {/* Table of Contents */}
-      <div className="mb-12 rounded-lg border border-gray-700 bg-gray-900/50 p-6">
-        <h2 className="mb-3 text-lg font-semibold text-gray-200">{t('privacy.contents_title')}</h2>
-        <ol className="list-inside list-decimal space-y-2 text-gray-400">
+      <div className="mb-12 rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+        <h2 className="mb-3 text-lg font-semibold text-silver-200">{t('privacy.contents_title')}</h2>
+        <ol className="list-inside list-decimal space-y-2 text-silver-400">
           {tocItems.map((item, index) => (
             <li key={index}>{item.substring(item.indexOf(' ') + 1)}</li>
           ))}
@@ -86,7 +87,7 @@ const PrivacyContent = () => {
       {/* Privacy officer */}
       <PolicySection title={officer.title}>
         <p>{officer.p1}</p>
-        <div className="mt-4 space-y-1 rounded-md bg-gray-900/50 p-4">
+        <div className="mt-4 space-y-1 rounded-xl bg-white/[0.04] p-4">
           {officer.rows.map((row, i) => <p key={i}>{row}</p>)}
           <p dangerouslySetInnerHTML={{ __html: officer.email_html }} />
         </div>
@@ -105,8 +106,8 @@ const PrivacyContent = () => {
       {/* Policy changes */}
       <PolicySection title={change.title}>
         <p>{change.p1}</p>
-        <p className="text-sm text-gray-400">{change.effective}</p>
-        <h3 className="pt-2 font-semibold text-gray-200">{change.changes_title}</h3>
+        <p className="text-sm text-silver-400">{change.effective}</p>
+        <h3 className="pt-2 font-semibold text-silver-200">{change.changes_title}</h3>
         {change.changes.map((c) => <DetailBlock key={c.name} {...c} />)}
       </PolicySection>
     </div>
@@ -119,10 +120,10 @@ const NoEmailContent = () => {
 
   return (
     <div className="mt-12 text-center">
-      <MdOutlineDoNotDisturbAlt className="mx-auto mb-6 text-6xl text-blue-400" />
-      <div className="rounded-lg border border-gray-700 bg-gray-900/50 p-8 text-left">
-        <p className="leading-relaxed text-gray-300">{t('noemail.p1')}</p>
-        <p className="mt-6 text-sm text-gray-400">{t('noemail.p2')}</p>
+      <MdOutlineDoNotDisturbAlt className="mx-auto mb-6 text-6xl text-bronze-400" />
+      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-8 text-left">
+        <p className="leading-relaxed text-silver-300">{t('noemail.p1')}</p>
+        <p className="mt-6 text-sm text-silver-400">{t('noemail.p2')}</p>
       </div>
     </div>
   );
@@ -136,15 +137,13 @@ const LegalPage = () => {
   const activeTab = useHydrated() && hash === '#noemail' ? 'noemail' : 'privacy';
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      <div className="container mx-auto px-6 py-24 md:px-12 md:py-32">
-        <div className="mx-auto max-w-4xl">
-          <h1 className="mb-8 pb-4 text-4xl font-bold text-gray-100 md:text-5xl">
-            {t(TABS.find((tab) => tab.id === activeTab).labelKey)}
-          </h1>
+    <div className="min-h-dvh break-words break-keep bg-midnight-950 px-4 pb-20 pt-28 text-white sm:px-6 md:pb-28 lg:px-8">
+      <div className="section-container">
+        <div className="max-w-4xl">
+          <SectionHeader as="h1" title={t(TABS.find((tab) => tab.id === activeTab).labelKey)} />
 
           {/* Tabs */}
-          <div className="flex space-x-2 border-b border-gray-700">
+          <div className="mt-8 flex border-b border-white/10">
             {TABS.map(({ id, labelKey }) => (
               <Link
                 key={id}
@@ -152,8 +151,8 @@ const LegalPage = () => {
                 replace
                 aria-current={id === activeTab ? 'true' : undefined}
                 className={clsx("px-6 py-3 text-sm font-semibold transition-colors duration-200 md:text-base", {
-                  "border-b-2 border-blue-500 text-white": id === activeTab,
-                  "text-gray-400 hover:text-gray-200": id !== activeTab
+                  "border-b-2 border-bronze-500 text-white": id === activeTab,
+                  "text-silver-400 hover:text-silver-200": id !== activeTab
                 })}
               >
                 {t(labelKey)}

@@ -1,47 +1,23 @@
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
-import { useEffect, useRef } from "react";
-import { preload } from "react-dom";
+import { localize, properties } from "../data/properties";
+import HeroPhoto from "./HeroPhoto";
 
 const Hero = () => {
   const { t } = useTranslation();
   const { lang } = useParams();
   const currentLang = lang || "ko";
   const stats = t("hero.stats", { returnObjects: true });
-  const videoRef = useRef(null);
-
-  // The two files the first screen waits for.
-  preload("/img/hero-poster.webp", { as: "image", fetchPriority: "high" });
-  preload("/fonts/Anton-Regular-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    // Keep the poster for visitors who asked for less motion or less data
-    // (the 2.3MB video only starts downloading once play() is called).
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion || navigator.connection?.saveData) return;
-    v.muted = true;
-    v.play().catch(() => {});
-  }, []);
+  const pictured = localize(properties.find((p) => p.id === 1), currentLang);
 
   return (
-    <section className="relative min-h-dvh w-full overflow-hidden">
-      <video
-        ref={videoRef}
-        src="/videos/hero.mp4"
-        poster="/img/hero-poster.webp"
-        loop
-        muted
-        playsInline
-        preload="none"
-        aria-hidden="true"
-        className="absolute inset-0 size-full object-cover"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-midnight-950" />
+    <section className="relative min-h-dvh w-full overflow-hidden bg-midnight-950">
+      {/* Comes a little closer for five seconds, then stands still. */}
+      <HeroPhoto eager className="origin-[65%_40%] object-[50%_30%] motion-safe:animate-slow-zoom sm:object-[50%_42%]" />
+      <div className="hero-shade absolute inset-0" />
 
-      <div className="relative z-10 flex min-h-dvh flex-col justify-center px-4 pb-32 pt-24 sm:px-8 lg:px-16">
-        <div className="max-w-5xl">
+      <div className="relative z-10 flex min-h-dvh flex-col justify-center px-4 pb-32 pt-24 sm:px-6 lg:px-8">
+        <div className="section-container w-full">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-bronze-400">
             {t("hero.eyebrow")}
           </p>
@@ -52,49 +28,52 @@ const Hero = () => {
             className="mt-6 max-w-xl break-keep text-xl font-medium leading-relaxed text-silver-200 md:text-2xl"
             dangerouslySetInnerHTML={{ __html: t("hero.tagline") }}
           />
-          <p className="mt-4 max-w-2xl break-keep text-base leading-relaxed text-silver-200 md:text-lg">
-            {t("hero.description")}
-          </p>
 
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
               to={`/${currentLang}/contact?intent=partnership`}
-              className="inline-flex items-center justify-center rounded-full bg-bronze-500 px-10 py-4 text-sm font-bold uppercase tracking-wider text-midnight-950 transition-colors hover:bg-bronze-400"
+              className="button-gold"
             >
               {t("hero.ctaPartnership")}
             </Link>
             <Link
               to={`/${currentLang}/contact?intent=ir`}
-              className="inline-flex items-center justify-center rounded-full border border-white/30 px-10 py-4 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-white/60 hover:bg-white/10"
+              className="button-outline"
             >
               {t("hero.ctaIR")}
             </Link>
           </div>
-        </div>
 
-        {Array.isArray(stats) && (
-          <div className="mt-16 grid max-w-5xl grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-            {stats.map((stat, index) => (
-              <div
-                key={index}
-                className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm"
-              >
-                <p className="text-2xl font-bold text-bronze-400 md:text-3xl">
-                  {stat.value}
-                </p>
-                <p className="mt-1 break-keep text-sm font-medium text-silver-200">
-                  {stat.label}
-                </p>
-                {stat.sub && (
-                  <p className="mt-0.5 break-keep text-xs text-silver-400">
-                    {stat.sub}
+          {Array.isArray(stats) && (
+            <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+              {stats.map((stat, index) => (
+                <div
+                  key={index}
+                  className="rounded-2xl border border-white/15 bg-black/45 p-5 backdrop-blur-sm"
+                >
+                  <p className="break-keep text-lg font-bold text-bronze-400 min-[350px]:text-xl min-[390px]:text-2xl lg:text-3xl">
+                    {stat.value}
                   </p>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
+                  <p className="mt-1 break-keep text-sm font-medium text-silver-200">
+                    {stat.label}
+                  </p>
+                  {stat.sub && (
+                    <p className="mt-0.5 break-keep text-xs text-silver-300">
+                      {stat.sub}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
+
+      <p className="absolute inset-x-0 bottom-8 z-10 px-4 text-right text-xs text-silver-300 sm:px-6 lg:px-8">
+        <span className="section-container block">
+          {pictured.title} · {t("portfolioPreview.built", { year: pictured.completionYear })}
+        </span>
+      </p>
     </section>
   );
 };

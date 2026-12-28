@@ -21,4 +21,9 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+        env:
+          # Placeholders: the browser tests answer the mail request themselves.
+          VITE_APP_EMAILJS_SERVICE_ID: test
+          VITE_APP_EMAILJS_TEMPLATE_ID: test
+          VITE_APP_EMAILJS_PUBLIC_KEY: test
       - run: npm test

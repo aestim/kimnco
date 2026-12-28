@@ -7,12 +7,17 @@ import tailwind from "eslint-plugin-tailwindcss";
 
 export default [
   ...tailwind.configs["flat/recommended"],
-  { ignores: ["dist", "dist-ssr"] },
+  { ignores: ["dist", "dist-ssr", ".wrangler"] },
   {
     // Build script and tests: run by Node, not by the browser.
     files: ["**/*.mjs"],
     languageOptions: { globals: globals.node },
     rules: js.configs.recommended.rules,
+  },
+  {
+    // Hands functions to the browser, too.
+    files: ["tests/browser.test.mjs"],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
   {
     files: ["**/*.{js,jsx}"],

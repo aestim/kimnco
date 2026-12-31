@@ -126,4 +126,10 @@ Pushing to `main` builds with `npm run build` and serves `dist/` using the setti
 No open-source license. All rights reserved.
 
 The source is public to read, but the code, photos and logos may not be reused without permission.
-Partner logos belong to their owners.
+Contractor logos belong to their owners. The home page uses locally stored marks from
+[GS E&C](https://www.gsenc.com/ko/company/press/ci),
+[Doosan E&C](https://doosanenc.com/channel/ci/ciInfo.do),
+[DL Holdings](https://www.dlholdings.co.kr/) and
+[Daelim](https://www.daelim.co.kr/ko/pc/pr-room/ci.do).
+The contractor links show completed projects. The [Bupyeong project notice](https://www.dlcon-apt.co.kr/danji/191150/static/media/guidebook.8ab6a926.pdf#page=20)
+lists both Samho and Daelim Corporation as contractors.

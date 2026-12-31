@@ -71,6 +71,26 @@ async function sendMessage(page) {
   };
 }
 
+test("whitespace in a name or message blocks sending until corrected", async (t) => {
+  const { page } = await open(t, "/ko/contact", DESKTOP);
+  let requests = 0;
+  await page.route("https://api.emailjs.com/**", (route) => {
+    requests += 1;
+    return route.abort();
+  });
+  await page.fill("#name", "    ");
+  await page.fill("#email", "test@example.com");
+  await page.fill("#message", "  \n\t");
+  for (const id of ["name", "message"]) {
+    await page.click("form button[type=submit]");
+    const input = page.locator(`#${id}`);
+    assert.ok(await input.evaluate((field) => field.validity.customError && field === document.activeElement));
+    await input.fill("Corrected");
+    assert.ok(await input.evaluate((field) => field.validity.valid));
+  }
+  assert.equal(requests, 0);
+});
+
 test("a sent message leaves an empty form", async (t) => {
   const { page } = await open(t, "/ko/contact", DESKTOP);
   const answer = await sendMessage(page);
@@ -95,6 +115,29 @@ test("a message that could not be sent stays in the form", async (t) => {
   assert.equal(await page.inputValue("#message"), "First version");
 });
 
+test("the mobile menu keeps focus inside and releases it on close or resize", async (t) => {
+  const { page } = await open(t, "/ko", PHONE);
+  const toggle = page.locator("[aria-controls=mobile-menu]");
+  const links = page.locator("#mobile-menu a");
+  await toggle.press("Enter");
+  await links.first().waitFor();
+  await page.keyboard.press("Shift+Tab");
+  assert.ok(await links.last().evaluate((el) => el === document.activeElement));
+  await page.keyboard.press("Tab");
+  assert.ok(await toggle.evaluate((el) => el === document.activeElement));
+  await page.keyboard.press("Tab");
+  assert.ok(await links.first().evaluate((el) => el === document.activeElement));
+  await page.keyboard.press("Escape");
+  await links.first().waitFor({ state: "hidden" });
+  assert.ok(await toggle.evaluate((el) => el === document.activeElement));
+  await toggle.click();
+  await links.first().waitFor();
+  await page.setViewportSize(DESKTOP);
+  await page.locator("[aria-controls=mobile-menu][aria-expanded=false]").waitFor({ state: "attached" });
+  await page.setViewportSize(PHONE);
+  assert.ok(await links.first().isHidden());
+});
+
 for (const viewport of [PHONE, ...PHONE_SIDEWAYS]) {
   const size = `${viewport.width}x${viewport.height}`;
 
@@ -116,8 +159,9 @@ for (const viewport of [PHONE, ...PHONE_SIDEWAYS]) {
 
     const close = details.getByRole("button", { name: "Close" });
     await assertReachable(close, "the close button");
-    await details.getByRole("link").scrollIntoViewIfNeeded();
-    await assertReachable(details.getByRole("link"), "the map link");
+    const mapLink = details.getByRole("link", { name: "View on Kakao Map" });
+    await mapLink.scrollIntoViewIfNeeded();
+    await assertReachable(mapLink, "the map link");
     await assertReachable(close, "the close button after scrolling");
 
     await close.press("Enter");
@@ -167,6 +211,71 @@ test("home project links open the selected detail and preserve it on reload", as
   assert.equal(await page.locator("article button:focus").textContent(), title);
   assert.equal(page.url(), site + "/ko/portfolio");
   assert.deepEqual(errors, []);
+});
+
+test("contractor links lead to the corresponding completed projects", async (t) => {
+  const { page } = await open(t, "/ko", PHONE);
+  const section = page.getByRole("region", { name: "주요 시공사" });
+  const links = section.getByRole("link");
+  assert.deepEqual(await links.evaluateAll((items) => items.map((a) => a.search)), [
+    "?project=6", "?project=2", "?project=1", "?project=1",
+  ]);
+  await section.getByRole("link", { name: /두산건설/ }).click();
+  const detail = page.getByRole("group", { name: /천안행정타운/ });
+  await detail.waitFor();
+  assert.equal(await detail.locator('a[href*="/contact"]').count(), 0);
+  assert.ok(await detail.getByRole("link", { name: "카카오맵에서 보기" }).isVisible());
+  assert.ok(await detail.getByRole("button", { name: "링크 복사" }).isVisible());
+});
+
+test("a completed officetel still offers a project inquiry", async (t) => {
+  // Bupyeong is a residential development, but its project category is officetel.
+  const { page } = await open(t, "/en/portfolio?project=1", PHONE);
+  const inquiry = page.getByRole("link", { name: "Ask about this project" });
+  await inquiry.waitFor();
+  assert.equal(await inquiry.getAttribute("href"), "/en/contact?project=1");
+});
+
+test("a project inquiry follows the chosen language and preserves user edits", async (t) => {
+  const { page, errors } = await open(t, "/ko/portfolio?project=13", DESKTOP);
+  await page.getByRole("link", { name: "이 사업 문의하기" }).click();
+  await page.waitForURL(site + "/ko/contact?project=13");
+  await page.getByRole("heading", { name: "프로젝트 문의" }).waitFor();
+  assert.match(await page.inputValue("#message"), /검단 The K-tower 주차/);
+  await page.locator("header a[lang=en]").click();
+  await page.waitForFunction(() => document.getElementById("message").value.includes("The K-Tower Geomdan Parking"));
+  await page.fill("#message", "My question");
+  await page.locator("header a[lang=ko]").click();
+  await page.getByRole("heading", { name: "프로젝트 문의" }).waitFor();
+  assert.equal(await page.inputValue("#message"), "My question");
+  const request = Promise.withResolvers();
+  await page.route("https://api.emailjs.com/**", (route) => {
+    request.resolve(route.request().postDataBuffer().toString());
+    return route.fulfill({ status: 200, body: "OK", headers: { "Access-Control-Allow-Origin": "*" } });
+  });
+  await page.fill("#name", "Test");
+  await page.fill("#email", "test@example.com");
+  await page.click("form button[type=submit]");
+  assert.match(await request.promise, /\[검단 The K-tower 주차\]\r?\nMy question/);
+  await page.locator(".Toastify__toast").waitFor();
+  await page.goto(site + "/ko/contact?project=unknown");
+  await page.locator("form button[type=submit]:enabled").waitFor();
+  assert.equal(await page.inputValue("#message"), "");
+  assert.deepEqual(errors, []);
+});
+
+test("all project filters fit one row on small phones", async (t) => {
+  for (const lang of ["ko", "en"]) {
+    const { page } = await open(t, `/${lang}/portfolio`, { width: 320, height: 640 });
+    const filters = page.getByRole("group", { name: lang === "ko" ? "프로젝트 유형" : "Project type" });
+    const buttons = filters.getByRole("button");
+    const rows = await buttons.evaluateAll((items) => items.map((item) => item.getBoundingClientRect().top));
+    assert.equal(rows.length, 4);
+    assert.equal(new Set(rows).size, 1);
+    assert.ok(await filters.evaluate((el) => el.scrollWidth <= el.clientWidth));
+    await buttons.last().click();
+    await page.waitForURL(site + `/${lang}/portfolio?type=officetel`);
+  }
 });
 
 test("Back restores the filtered list and Forward reopens the project", async (t) => {

@@ -4,6 +4,7 @@ import { toast, ToastContainer } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import clsx from "clsx";
+import { localize, properties } from "../data/properties";
 import { useHydrated } from "../useHydrated";
 import SectionHeader from "./SectionHeader";
 
@@ -11,6 +12,7 @@ const labelClass = "mb-2 block text-sm font-semibold text-silver-300";
 const fieldClass =
   "w-full rounded-xl border border-white/15 bg-white/[0.04] px-5 py-4 text-silver-100 transition-colors placeholder:text-silver-500 focus:border-bronze-500 focus:outline-none focus:ring-2 focus:ring-bronze-500/50";
 
+const clearError = (event) => event.currentTarget.setCustomValidity("");
 const contentOf = (form) => JSON.stringify([...new FormData(form)]);
 
 const Contact = () => {
@@ -23,12 +25,17 @@ const Contact = () => {
 
   // Links like /contact?intent=ir start the message for the visitor.
   const intent = hydrated ? searchParams.get("intent") : null;
-  const hasIntent = ["partnership", "investment", "ir"].includes(intent);
-  const title = hasIntent ? t(`contact.${intent}Title`) : t("contact.mainTitle");
-  const description = intent === "ir" || intent === "partnership"
-    ? t(`contact.${intent}Description`)
+  const projectId = hydrated ? searchParams.get("project") : null;
+  const project = properties.find((p) => String(p.id) === projectId);
+  const knownIntent = ["partnership", "investment", "ir"].includes(intent);
+  const topic = project ? "project" : knownIntent && intent;
+  const projectTitle = project && localize(project, lang).title;
+  const params = { project: projectTitle };
+  const title = topic ? t(`contact.${topic}Title`) : t("contact.mainTitle");
+  const description = topic && topic !== "investment"
+    ? t(`contact.${topic}Description`, params)
     : t("contact.description");
-  const prefill = hasIntent ? t(`contact.prefill.${intent}`) : "";
+  const prefill = topic ? t(`contact.prefill.${topic}`, params) : "";
   const lastPrefill = useRef("");
 
   // Follows the language too, but never touches a message the visitor has edited.
@@ -40,6 +47,21 @@ const Contact = () => {
     lastPrefill.current = prefill;
   }, [prefill]);
 
+  // EmailJS reads FormData. Keep the selected project in the outgoing message
+  // even when the visitor replaces all of the suggested text.
+  useEffect(() => {
+    if (!project) return;
+    const form = formRef.current;
+    const includeProject = ({ formData }) => {
+      const message = formData.get("message");
+      if (!message.includes(project.ko.title) && !message.includes(project.en.title)) {
+        formData.set("message", `[${projectTitle}]\n${message}`);
+      }
+    };
+    form.addEventListener("formdata", includeProject);
+    return () => form.removeEventListener("formdata", includeProject);
+  }, [project, projectTitle]);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -49,6 +71,15 @@ const Contact = () => {
     if (form.elements.website.value) {
       toast.success(t("contact.successMessage"));
       return;
+    }
+
+    // Native required fields accept messages made entirely of spaces or line breaks.
+    for (const field of [form.elements.name, form.elements.message]) {
+      if (!field.value.trim()) {
+        field.setCustomValidity(t("contact.blank"));
+        field.reportValidity();
+        return;
+      }
     }
 
     setLoading(true);
@@ -112,6 +143,7 @@ const Contact = () => {
               type="text"
               id="name"
               name="name"
+              onInput={clearError}
               autoComplete="name"
               placeholder={t("contact.namePlaceholder")}
               required
@@ -141,6 +173,7 @@ const Contact = () => {
             <textarea
               id="message"
               name="message"
+              onInput={clearError}
               placeholder={t("contact.messagePlaceholder")}
               rows="5"
               required

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Map, MapMarker, useKakaoLoader } from "react-kakao-maps-sdk";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
 import { MdClose } from "react-icons/md";
@@ -74,9 +74,11 @@ const YearOrUsage = ({ property }) => {
 
 /* ───────────────────────── InfoWindow ───────────────────────── */
 const InfoWindow = ({ ref, property, onClose }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   if (!property) return null;
 
+  const category = categoryOf(property);
+  const acceptsInquiries = category === "officetel" || category === "commercial";
   const status = t(property.status === "inProgress" ? "portfolio.statusInProgress" : "portfolio.statusCompleted");
 
   return (
@@ -99,7 +101,7 @@ const InfoWindow = ({ ref, property, onClose }) => {
 
       <div className="overflow-y-auto overscroll-contain p-5">
         <p className="text-xs text-bronze-400">
-          {status} · {t(`portfolio.${categoryOf(property)}`)}
+          {status} · {t(`portfolio.${category}`)}
         </p>
         <h2 className="mt-1.5 break-keep pr-6 font-bold leading-snug text-white">{property.title}</h2>
         <p className="mt-1 break-keep text-xs text-silver-400">{property.location}</p>
@@ -111,6 +113,14 @@ const InfoWindow = ({ ref, property, onClose }) => {
         </dl>
 
         <div className="mt-4 flex flex-wrap gap-2">
+          {acceptsInquiries && (
+            <Link
+              to={`/${i18n.language}/contact?project=${property.id}`}
+              className="button-gold min-h-11 w-full px-3 py-2.5 normal-case tracking-normal"
+            >
+              {t("portfolio.inquire")}
+            </Link>
+          )}
           <a
             href={property.url}
             target="_blank"
@@ -324,7 +334,11 @@ const Portfolio = () => {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-1.5 sm:gap-2 md:mt-8">
+          <div
+            role="group"
+            aria-label={t("portfolio.filters")}
+            className="-mx-1.5 mt-4 flex gap-1 overflow-x-auto p-1.5 sm:gap-2 md:mt-6"
+          >
             {filters.map(({ id, count }) => (
               <button
                 key={id}
@@ -332,14 +346,14 @@ const Portfolio = () => {
                 onClick={() => updateView("type", id === "all" ? null : id)}
                 aria-pressed={id === activeType}
                 className={clsx(
-                  "rounded-full border px-3 py-2.5 text-sm font-semibold transition-colors sm:px-4",
+                  "min-h-11 shrink-0 grow whitespace-nowrap rounded-full border px-1.5 py-2 text-xs font-semibold transition-colors min-[375px]:text-sm sm:grow-0 sm:px-4",
                   id === activeType
                     ? "border-bronze-500 bg-bronze-500 text-midnight-950"
                     : "border-white/15 text-silver-200 hover:border-white/40 hover:text-white"
                 )}
               >
                 {t(`portfolio.${id}`)}{" "}
-                <span className={id === activeType ? undefined : "text-silver-400"}>{count}</span>
+                <span className={clsx("max-[419px]:sr-only", id !== activeType && "text-silver-400")}>{count}</span>
               </button>
             ))}
           </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { preload } from "react-dom";
 import { Link } from "react-router-dom";
@@ -12,6 +12,8 @@ const NavBar = ({ lang, page }) => {
   const [isNavVisible, setIsNavVisible] = useState(true);
   const [isAtTop, setIsAtTop] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+  const toggleRef = useRef(null);
   const isHome = page === "home";
 
   // Every page shows the company name in this font on its first screen.
@@ -31,25 +33,44 @@ const NavBar = ({ lang, page }) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock scrolling on <html>, not <body>: index.css sets overflow-x on <html>,
-  // and the browser then ignores <body>'s overflow for the page scroll.
-  // max-lg matches the overlay's lg:hidden, so rotating a tablet with the menu
-  // open doesn't leave the wide layout locked.
   useEffect(() => {
     if (!isMobileMenuOpen) return;
+
     const root = document.documentElement;
-    const closeOnEscape = (e) => {
-      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    const toggle = toggleRef.current;
+    const links = menuRef.current.querySelectorAll("a[href]");
+    const lastLink = links[links.length - 1];
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const close = () => setIsMobileMenuOpen(false);
+    const handleKey = (event) => {
+      if (event.key === "Escape") {
+        close();
+        toggle.focus({ preventScroll: true });
+      } else if (event.key === "Tab") {
+        // The close button and the menu links form one tab sequence.
+        if (event.shiftKey && document.activeElement === toggle) {
+          event.preventDefault();
+          lastLink.focus();
+        } else if (!event.shiftKey && document.activeElement === lastLink) {
+          event.preventDefault();
+          toggle.focus({ preventScroll: true });
+        }
+      }
     };
+
+    toggle.focus({ preventScroll: true });
     root.classList.add("max-lg:overflow-hidden");
-    window.addEventListener("keydown", closeOnEscape);
+    desktop.addEventListener("change", close);
+    window.addEventListener("keydown", handleKey);
     return () => {
       root.classList.remove("max-lg:overflow-hidden");
-      window.removeEventListener("keydown", closeOnEscape);
+      desktop.removeEventListener("change", close);
+      window.removeEventListener("keydown", handleKey);
     };
   }, [isMobileMenuOpen]);
 
   const handleLogoClick = (e) => {
+    setIsMobileMenuOpen(false);
     if (isHome) {
       e.preventDefault();
       window.scrollTo({ top: 0 });
@@ -132,9 +153,10 @@ const NavBar = ({ lang, page }) => {
             <div className="flex items-center lg:hidden">
               <button
                 type="button"
+                ref={toggleRef}
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className="z-50 p-2 text-silver-200 transition-colors hover:text-white"
-                aria-label={t("a11y.menu")}
+                aria-label={t(isMobileMenuOpen ? "a11y.close" : "a11y.menu")}
                 aria-expanded={isMobileMenuOpen}
                 aria-controls="mobile-menu"
               >
@@ -151,6 +173,7 @@ const NavBar = ({ lang, page }) => {
 
       <nav
         id="mobile-menu"
+        ref={menuRef}
         aria-label={t("a11y.menu")}
         className={clsx(
           "fixed inset-0 z-40 bg-midnight-950/95 pt-20 backdrop-blur-md transition-opacity duration-300 sm:pt-24 lg:hidden",

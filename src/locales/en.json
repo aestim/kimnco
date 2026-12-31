@@ -81,7 +81,11 @@
     ]
   },
   "partners": {
-    "title": "Our Partners"
+    "title": "Key Contractors",
+    "gs": "GS E&C (formerly LG E&C)",
+    "doosan": "Doosan E&C",
+    "dl": "DL Construction (formerly Samho)",
+    "daelim": "Daelim (formerly Daelim Corporation)"
   },
   "nav": [
     {
@@ -129,7 +133,9 @@
     "map": "Map",
     "copyLink": "Copy link",
     "linkCopied": "Link copied",
-    "linkLabel": "Project URL"
+    "linkLabel": "Project URL",
+    "inquire": "Ask about this project",
+    "filters": "Project type"
   },
   "timeline": {
     "mainTitle": "Our History",
@@ -320,7 +326,8 @@
     "prefill": {
       "partnership": "[Partnership inquiry] I’d like to discuss a potential development partnership.",
       "investment": "[Investment inquiry] I’d like to discuss investment opportunities and joint ventures.",
-      "ir": "[Investor materials] Please send me your company profile and investor materials."
+      "ir": "[Investor materials] Please send me your company profile and investor materials.",
+      "project": "I’d like to know more about {{project}}."
     },
     "privacyNotice": "We collect your name, email address and message to respond to your inquiry. We keep these details for one year after we resolve your inquiry. We send your information to EmailJS servers in the United States to deliver your message. If you prefer to avoid this transfer, please call us instead.",
     "privacyNoticeLink": "Read our Privacy Policy",
@@ -328,7 +335,10 @@
     "irDescription": "Enter your email address so we can send you our company profile and investor materials.",
     "partnershipTitle": "Partnership Inquiry",
     "partnershipDescription": "Tell us about the site and how you’d like to work together.",
-    "investmentTitle": "Investment Inquiry"
+    "investmentTitle": "Investment Inquiry",
+    "projectTitle": "Project Inquiry",
+    "projectDescription": "What would you like to know about {{project}}?",
+    "blank": "Please enter more than just spaces."
   },
   "privacy": {
     "title": "Privacy Policy",

@@ -269,10 +269,15 @@ test("all project filters fit one row on small phones", async (t) => {
     const { page } = await open(t, `/${lang}/portfolio`, { width: 320, height: 640 });
     const filters = page.getByRole("group", { name: lang === "ko" ? "프로젝트 유형" : "Project type" });
     const buttons = filters.getByRole("button");
-    const rows = await buttons.evaluateAll((items) => items.map((item) => item.getBoundingClientRect().top));
-    assert.equal(rows.length, 4);
-    assert.equal(new Set(rows).size, 1);
-    assert.ok(await filters.evaluate((el) => el.scrollWidth <= el.clientWidth));
+    // Check where the labels grow and where the counts first appear as well.
+    for (const width of [320, 375, 420]) {
+      await page.setViewportSize({ width, height: 640 });
+      const rows = await buttons.evaluateAll((items) => items.map((item) => item.getBoundingClientRect().top));
+      assert.equal(rows.length, 4);
+      assert.equal(new Set(rows).size, 1);
+      const overflow = await filters.evaluate((el) => el.scrollWidth - el.clientWidth);
+      assert.equal(overflow, 0, `${lang} filters overflow by ${overflow}px at ${width}px`);
+    }
     await buttons.last().click();
     await page.waitForURL(site + `/${lang}/portfolio?type=officetel`);
   }

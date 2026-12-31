@@ -346,7 +346,7 @@ const Portfolio = () => {
                 onClick={() => updateView("type", id === "all" ? null : id)}
                 aria-pressed={id === activeType}
                 className={clsx(
-                  "min-h-11 shrink-0 grow whitespace-nowrap rounded-full border px-1.5 py-2 text-xs font-semibold transition-colors min-[375px]:text-sm sm:grow-0 sm:px-4",
+                  "min-h-11 shrink-0 grow whitespace-nowrap rounded-full border px-px py-2 text-xs font-semibold transition-colors max-sm:tracking-tight min-[375px]:text-sm sm:grow-0 sm:px-4",
                   id === activeType
                     ? "border-bronze-500 bg-bronze-500 text-midnight-950"
                     : "border-white/15 text-silver-200 hover:border-white/40 hover:text-white"
